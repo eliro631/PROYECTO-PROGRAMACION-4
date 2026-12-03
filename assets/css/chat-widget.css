@@ -1,0 +1,225 @@
+.cineplex-chat-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9990;
+  color: #f8fafc;
+  font-family: inherit;
+}
+
+.cineplex-chat-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid rgba(196, 181, 253, .48);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  box-shadow: 0 12px 32px rgba(76, 29, 149, .4);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+}
+
+.cineplex-chat-toggle:hover {
+  filter: brightness(1.1);
+}
+
+.cineplex-chat-toggle-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.cineplex-chat-panel {
+  position: absolute;
+  right: 0;
+  bottom: 66px;
+  display: flex;
+  width: min(370px, calc(100vw - 32px));
+  height: min(520px, calc(100vh - 120px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(167, 139, 250, .32);
+  border-radius: 18px;
+  background: #11101a;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .48);
+}
+
+.cineplex-chat-panel[hidden] {
+  display: none;
+}
+
+.cineplex-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, .16);
+  background: #171522;
+}
+
+.cineplex-chat-heading {
+  margin: 0;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.cineplex-chat-status {
+  margin: 4px 0 0;
+  color: #a78bfa;
+  font-size: .76rem;
+}
+
+.cineplex-chat-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.cineplex-chat-close:hover {
+  background: rgba(148, 163, 184, .12);
+  color: #fff;
+}
+
+.cineplex-chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.cineplex-chat-message {
+  max-width: 88%;
+  padding: 11px 13px;
+  border: 1px solid rgba(148, 163, 184, .15);
+  border-radius: 14px;
+  color: #e2e8f0;
+  font-size: .9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.cineplex-chat-message-assistant {
+  align-self: flex-start;
+  border-top-left-radius: 5px;
+  background: #1c1a28;
+}
+
+.cineplex-chat-message-user {
+  align-self: flex-end;
+  border-color: rgba(139, 92, 246, .32);
+  border-top-right-radius: 5px;
+  background: #34205e;
+}
+
+.cineplex-chat-unavailable {
+  margin: auto;
+  padding: 18px;
+  color: #cbd5e1;
+  font-size: .9rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.cineplex-chat-error {
+  min-height: 1.25em;
+  margin: 0;
+  padding: 0 18px 8px;
+  color: #fca5a5;
+  font-size: .78rem;
+}
+
+.cineplex-chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid rgba(148, 163, 184, .16);
+}
+
+.cineplex-chat-input {
+  min-width: 0;
+  min-height: 42px;
+  max-height: 110px;
+  flex: 1;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, .25);
+  border-radius: 12px;
+  outline: none;
+  background: #0b0a10;
+  color: #f8fafc;
+  font: inherit;
+  font-size: .88rem;
+}
+
+.cineplex-chat-input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, .15);
+}
+
+.cineplex-chat-input:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+.cineplex-chat-send {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: #7c3aed;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1.15rem;
+}
+
+.cineplex-chat-send:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+.cineplex-chat-disclaimer {
+  margin: 0;
+  padding: 0 14px 12px;
+  color: #94a3b8;
+  font-size: .7rem;
+  text-align: center;
+}
+
+@media (max-width: 540px) {
+  .cineplex-chat-widget {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .cineplex-chat-toggle {
+    min-height: 48px;
+    padding: 0 15px;
+  }
+
+  .cineplex-chat-panel {
+    position: fixed;
+    right: 10px;
+    bottom: 72px;
+    width: calc(100vw - 20px);
+    height: min(560px, calc(100vh - 96px));
+  }
+}

@@ -1,0 +1,354 @@
+/* ==========================================
+   CinePleX - ESTILOS PASARELA DE PAGOS & FACTURACIÓN
+   Soporte Completo Modo Oscuro & Modo Claro (Light Mode)
+   ========================================== */
+
+/* 1. ESTILOS BASE Y TRANSICIONES */
+body.pagos-page {
+  background-color: var(--bg-main, #0c0c11);
+  color: var(--text-white, #ffffff);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Stepper connectors */
+.stepper-connector {
+  flex: 1;
+  height: 2px;
+  background-color: #23232c;
+  margin: 0 0.8rem;
+  transition: background-color 0.3s ease;
+}
+
+.stepper-connector.completed {
+  background-color: #6d28d9;
+}
+
+/* Tarjetas selectoras de método de pago */
+.payment-option-card {
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.payment-option-card.selected {
+  border-color: #8b5cf6 !important;
+  background: linear-gradient(145deg, rgba(30, 16, 53, 0.9) 0%, rgba(18, 9, 36, 0.95) 100%) !important;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.35);
+}
+
+/* ==========================================
+   2. MODO CLARO ([data-theme="light"])
+   ========================================== */
+[data-theme="light"] body.pagos-page,
+[data-theme="light"] body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Stepper en Modo Claro */
+[data-theme="light"] .stepper-connector {
+  background-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .stepper-connector.completed {
+  background-color: #6d28d9 !important;
+}
+
+[data-theme="light"] .bg-\[\#3b1778\] {
+  background-color: #7c3aed !important;
+  border-color: #6d28d9 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .bg-\[\#180e28\] {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #94a3b8 !important;
+}
+
+/* Contenedor Principal de Checkout */
+[data-theme="light"] #checkoutMainSection {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.07) !important;
+}
+
+/* Títulos y textos principales */
+[data-theme="light"] #checkoutMainSection h2,
+[data-theme="light"] #checkoutMainSection .text-white,
+[data-theme="light"] #checkoutSuccessSection h2,
+[data-theme="light"] #checkoutSuccessSection .text-white {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] #checkoutMainSection p.text-gray-400,
+[data-theme="light"] #checkoutMainSection .text-gray-400,
+[data-theme="light"] #checkoutMainSection .text-zinc-400,
+[data-theme="light"] #checkoutSuccessSection p.text-zinc-400 {
+  color: #64748b !important;
+}
+
+[data-theme="light"] #checkoutMainSection .text-gray-300,
+[data-theme="light"] #checkoutMainSection .text-zinc-300 {
+  color: #475569 !important;
+}
+
+[data-theme="light"] #checkoutMainSection .text-gray-500 {
+  color: #64748b !important;
+}
+
+/* Selector de Métodos de Pago en Modo Claro */
+[data-theme="light"] .payment-option-card {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02) !important;
+}
+
+[data-theme="light"] .payment-option-card:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #c4b5fd !important;
+}
+
+[data-theme="light"] .payment-option-card h4 {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .payment-option-card .text-zinc-300,
+[data-theme="light"] .payment-option-card .text-zinc-400 {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .payment-option-card .text-emerald-400 {
+  color: #059669 !important;
+}
+
+[data-theme="light"] .payment-option-card .text-amber-400 {
+  color: #d97706 !important;
+}
+
+[data-theme="light"] .payment-option-card.selected {
+  border-color: #7c3aed !important;
+  background: linear-gradient(145deg, #f5f3ff 0%, #ede9fe 100%) !important;
+  box-shadow: 0 4px 18px rgba(124, 58, 237, 0.18) !important;
+}
+
+[data-theme="light"] .payment-option-card.selected h4 {
+  color: #581c87 !important;
+}
+
+[data-theme="light"] .payment-option-card.selected .material-symbols-outlined {
+  color: #6d28d9 !important;
+}
+
+/* Formularios de Pago y Cajas de Entradas */
+[data-theme="light"] #checkoutMainSection .bg-\[\#0e0e13\] {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] #checkoutMainSection .border-\[\#20202a\],
+[data-theme="light"] #checkoutMainSection .border-\[\#242430\],
+[data-theme="light"] #checkoutMainSection .border-\[\#282836\],
+[data-theme="light"] #checkoutMainSection [class*="border-\[\#20202a\]"] {
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] #checkoutMainSection label {
+  color: #334155 !important;
+}
+
+[data-theme="light"] #checkoutMainSection input,
+[data-theme="light"] #checkoutMainSection select,
+[data-theme="light"] #checkoutMainSection .bg-\[\#181822\] {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] #checkoutMainSection input::placeholder {
+  color: #94a3b8 !important;
+}
+
+[data-theme="light"] #checkoutMainSection input:focus,
+[data-theme="light"] #checkoutMainSection select:focus {
+  border-color: #7c3aed !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12) !important;
+  background-color: #ffffff !important;
+}
+
+[data-theme="light"] #checkoutMainSection select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Badges de Marcas y Colores de Resalte */
+[data-theme="light"] .bg-purple-950 {
+  background-color: #f3e8ff !important;
+  color: #6d28d9 !important;
+  border: 1px solid #e9d5ff !important;
+}
+
+[data-theme="light"] .text-purple-300 {
+  color: #6d28d9 !important;
+}
+
+[data-theme="light"] .text-purple-400 {
+  color: #7c3aed !important;
+}
+
+/* Callout Pago Móvil Nacional */
+[data-theme="light"] #formPagoMovil .from-emerald-950\/60 {
+  background: linear-gradient(to right, #ecfdf5, #f0fdf4) !important;
+  border-color: #6ee7b7 !important;
+}
+
+[data-theme="light"] #formPagoMovil .from-emerald-950\/60 .text-emerald-400 {
+  color: #047857 !important;
+}
+
+[data-theme="light"] #formPagoMovil .from-emerald-950\/60 .text-gray-500 {
+  color: #059669 !important;
+}
+
+[data-theme="light"] #formPagoMovil .from-emerald-950\/60 .text-gray-300 {
+  color: #064e3b !important;
+  font-weight: 600 !important;
+}
+
+/* Callout Binance Pay / Cripto */
+[data-theme="light"] #formBinance .from-yellow-950\/60 {
+  background: linear-gradient(to right, #fffbeb, #fefce8) !important;
+  border-color: #fde047 !important;
+}
+
+[data-theme="light"] #formBinance .from-yellow-950\/60 .text-yellow-400 {
+  color: #b45309 !important;
+}
+
+[data-theme="light"] #formBinance .from-yellow-950\/60 .text-gray-500 {
+  color: #92400e !important;
+}
+
+[data-theme="light"] #formBinance .from-yellow-950\/60 .text-gray-300,
+[data-theme="light"] #formBinance .from-yellow-950\/60 strong.text-white {
+  color: #78350f !important;
+}
+
+/* Resumen de la Orden & Carrito */
+[data-theme="light"] #orderItemsContainer {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] #orderItemsContainer .text-zinc-600 {
+  color: #94a3b8 !important;
+}
+
+[data-theme="light"] #orderItemsContainer .text-zinc-300 {
+  color: #334155 !important;
+}
+
+[data-theme="light"] #orderItemsContainer .text-zinc-500 {
+  color: #64748b !important;
+}
+
+[data-theme="light"] #orderItemsContainer a[href*="home.html"] {
+  background-color: #f3e8ff !important;
+  color: #6d28d9 !important;
+  border-color: #d8b4fe !important;
+}
+
+[data-theme="light"] #orderTotalUsdTxt {
+  color: #6d28d9 !important;
+}
+
+[data-theme="light"] #orderTotalBsTxt {
+  color: #059669 !important;
+}
+
+/* Botón de Confirmar Pago */
+[data-theme="light"] #checkoutMainSection button[onclick="procesarPagoFinal()"] {
+  box-shadow: 0 10px 25px -5px rgba(109, 40, 217, 0.4) !important;
+}
+
+/* Paso 4: Sección de Comprobante & Entrega */
+[data-theme="light"] #checkoutSuccessSection h2.text-white {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] #checkoutSuccessSection p.text-zinc-400 {
+  color: #64748b !important;
+}
+
+[data-theme="light"] #checkoutSuccessSection p.text-zinc-400 strong.text-white {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] #checkoutSuccessSection p.text-zinc-400 span.text-zinc-300 {
+  color: #475569 !important;
+}
+
+/* Botones de acción en comprobante */
+[data-theme="light"] #checkoutSuccessSection button.bg-\[\#181822\] {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="light"] #checkoutSuccessSection button.bg-\[\#181822\]:hover {
+  background-color: #f8fafc !important;
+  border-color: #94a3b8 !important;
+}
+
+[data-theme="light"] #checkoutSuccessSection a.bg-\[\#101016\] {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #475569 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="light"] #checkoutSuccessSection a.bg-\[\#101016\]:hover {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Voucher de Caramelería */
+[data-theme="light"] #snacksSuccessBox {
+  background-color: #ffffff !important;
+  border-color: #eab308 !important;
+  box-shadow: 0 10px 25px -5px rgba(234, 179, 8, 0.15) !important;
+}
+
+[data-theme="light"] #snacksSuccessBox .bg-yellow-400\/10 {
+  background-color: #fefce8 !important;
+  border-color: #fde047 !important;
+  color: #a16207 !important;
+}
+
+[data-theme="light"] #snacksSuccessBox p.text-yellow-300 {
+  color: #854d0e !important;
+}
+
+/* Botón inferior Volver al Inicio */
+[data-theme="light"] #checkoutSuccessSection a.bg-\[\#150a26\] {
+  background-color: #f3e8ff !important;
+  border-color: #c084fc !important;
+  color: #6d28d9 !important;
+}
+
+[data-theme="light"] #checkoutSuccessSection a.bg-\[\#150a26\]:hover {
+  background-color: #ede9fe !important;
+  color: #581c87 !important;
+  border-color: #a855f7 !important;
+}
+
+/* Divisores de boletos */
+[data-theme="light"] #ticketVouchersContainer span[style*="border-bottom: 2px dashed"] {
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="light"] #ticketVouchersContainer .material-symbols-outlined {
+  color: #94a3b8 !important;
+}
+
