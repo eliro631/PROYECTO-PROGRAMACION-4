@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePleX - Detalle de Película</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css?v=20261202-responsive-2">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <style>
+    /* ==========================================
+       ESTILOS: DETALLE DE PELÍCULA & HORARIOS
+       ========================================== */
+    .movie-detail-main {
+      max-width: 1280px;
+      margin: 2.5rem auto 5rem auto;
+      padding: 0 2rem;
+    }
+
+    .movie-top-section {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 3.5rem;
+      align-items: start;
+      margin-bottom: 3.5rem;
+    }
+
+    /* Columna Izquierda: Póster con etiquetas */
+    .poster-card-wrapper {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 20px 40px var(--shadow-color);
+      background-color: var(--bg-card);
+    }
+
+    .poster-img-el {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster-top-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .poster-tag {
+      background: rgba(13, 8, 20, 0.85);
+      color: #ffffff;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .poster-actors-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(0deg, rgba(13, 8, 20, 0.95) 0%, rgba(13, 8, 20, 0.6) 70%, transparent 100%);
+      padding: 1.5rem 1rem 0.8rem 1rem;
+      display: flex;
+      justify-content: space-around;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Columna Derecha: Horarios y Selectores */
+    .schedule-panel {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .movie-title-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .movie-title-header h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text-white);
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .movie-title-header .movie-genres-row {
+      margin-top: 0.5rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .movie-genre-badge {
+      background: rgba(109, 40, 217, 0.2);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #c4b5fd;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .horarios-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .horarios-title-row h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-white);
+      margin: 0;
+    }
+
+    .link-cartelera-cine {
+      color: #a78bfa;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .link-cartelera-cine:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Slider de Días */
+    .days-slider-container {
+      display: flex;
+      gap: 0.8rem;
+      overflow-x: auto;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .day-btn {
+      flex: 1;
+      min-width: 76px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .day-btn span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .day-btn strong {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .day-btn:hover {
+      border-color: #8b5cf6;
+      background-color: rgba(109, 40, 217, 0.12);
+    }
+
+    .day-btn.active {
+      border-color: #8b5cf6;
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.3) 0%, rgba(30, 16, 53, 0.8) 100%);
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.35);
+    }
+
+    .day-btn.active strong {
+      color: #ffffff;
+    }
+
+    /* Barra de Acción: Filtros y Botón de Compra */
+    .schedule-action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .filters-group {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .filter-select-box {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-white);
+      padding: 0.6rem 1.2rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .filter-select-box:hover {
+      border-color: var(--primary-purple);
+    }
+
+    .btn-buy-ticket-action {
+      background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.85rem 2.2rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(109, 40, 217, 0.45);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-buy-ticket-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(109, 40, 217, 0.6);
+      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    }
+
+    /* Leyenda de Disponibilidad */
+    .seats-legend-box {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.25rem;
+    }
+
+    .seats-legend-box h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .seats-status-row {
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .seat-status-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-white);
+    }
+
+    .seat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .seat-dot.alta {
+      background-color: #22c55e;
+    }
+
+    .seat-dot.media {
+      background-color: #eab308;
+    }
+
+    .seat-dot.baja {
+      background-color: #ef4444;
+    }
+
+    .seat-dot.completa {
+      background-color: #64748b;
+    }
+
+    /* SECCIÓN INFERIOR: SINOPSIS Y TRAILER OFICIAL */
+    .movie-bottom-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+    }
+
+    .info-block h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--text-white);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .info-block h3 span {
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--primary-purple);
+      border-radius: 2px;
+    }
+
+    .info-block p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .trailer-player-box {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
+    }
+
+    .trailer-player-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    @media (max-width: 950px) {
+
+      .movie-top-section,
+      .movie-bottom-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+      }
+
+      .movie-top-section > *,
+      .movie-bottom-content > *,
+      .schedule-panel,
+      .schedule-action-bar {
+        min-width: 0;
+      }
+
+      .poster-card-wrapper {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+      }
+
+      .poster-img-el {
+        height: 420px;
+        max-width: none;
+      }
+
+      .movie-title-header h1 {
+        font-size: 2.2rem;
+      }
+
+      .schedule-action-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+      }
+
+      .filters-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+        min-width: 0;
+      }
+
+      .filter-select-box {
+        width: 100%;
+        min-width: 0;
+        padding: 0.6rem 0.65rem;
+      }
+
+      .horarios-title-row {
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+
+      .btn-buy-ticket-action {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .movie-detail-main {
+        margin: 1.5rem auto 3rem;
+        padding: 0 1rem;
+      }
+
+      .movie-top-section {
+        margin-bottom: 2rem;
+      }
+
+      .poster-card-wrapper {
+        max-width: 300px;
+      }
+
+      .poster-img-el {
+        height: min(110vw, 400px);
+        min-height: 280px;
+      }
+
+      .movie-title-header h1 {
+        font-size: clamp(1.7rem, 8vw, 2.2rem);
+        overflow-wrap: anywhere;
+      }
+
+      .movie-title-header .movie-genres-row {
+        flex-wrap: wrap;
+      }
+
+      .horarios-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .day-btn {
+        flex: 0 0 72px;
+      }
+
+      .filters-group {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .btn-buy-ticket-action {
+        padding: 0.8rem 1rem;
+        font-size: 0.8rem;
+      }
+
+      .seats-status-row {
+        gap: 0.6rem 1rem;
+      }
+
+      .movie-bottom-content {
+        padding: 1.25rem;
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- APPBAR INYECTADO POR LAYOUT.JS -->
+  <div id="app-navbar"></div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="movie-detail-main">
+
+    <!-- SECCIÓN SUPERIOR: PÓSTER Y HORARIOS -->
+    <div class="movie-top-section">
+
+      <!-- LADO IZQUIERDO: PÓSTER -->
+      <div class="poster-card-wrapper">
+        <div class="poster-top-bar">
+          <span class="poster-tag" id="pDuracion">2h 46m</span>
+          <span class="poster-tag" id="pIdiomaBadge">SUB</span>
+        </div>
+        <img id="pPoster" src="" alt="Póster" class="poster-img-el">
+        <div class="poster-actors-bar">
+          <span id="pActor1">Actor 1</span>
+          <span id="pActor2">Actor 2</span>
+        </div>
+      </div>
+
+      <!-- LADO DERECHO: HORARIOS -->
+      <div class="schedule-panel">
+        <div class="movie-title-header">
+          <h1 id="pTitulo">Cargando...</h1>
+          <div class="movie-genres-row">
+            <span class="movie-genre-badge" id="pGenero">Ciencia Ficción • IMAX / 4D</span>
+            <span class="poster-tag" id="pRating">+13</span>
+          </div>
+        </div>
+
+        <div class="horarios-title-row">
+          <h3>Horarios y Funciones</h3>
+          <a href="home.html#cartelera" class="link-cartelera-cine">Ver toda la cartelera &gt;</a>
+        </div>
+
+        <!-- SELECTOR DE DÍAS -->
+        <div class="days-slider-container">
+          <button class="day-btn active">
+            <span>Jue</span>
+            <strong>29/OCT</strong>
+          </button>
+          <button class="day-btn">
+            <span>Vie</span>
+            <strong>30/OCT</strong>
+          </button>
+          <button class="day-btn">
+            <span>Sáb</span>
+            <strong>31/OCT</strong>
+          </button>
+          <button class="day-btn">
+            <span>Dom</span>
+            <strong>1/NOV</strong>
+          </button>
+          <button class="day-btn">
+            <span>Lun</span>
+            <strong>2/NOV</strong>
+          </button>
+        </div>
+
+        <!-- FILTROS Y BOTÓN DE COMPRA -->
+        <div class="schedule-action-bar">
+          <div class="filters-group">
+            <select class="filter-select-box">
+              <option>Formatos: Todos</option>
+              <option>2D Estándar</option>
+              <option>VIP Reclinable</option>
+              <option>4D E-Motion</option>
+            </select>
+            <select class="filter-select-box">
+              <option>Idioma: Subtitulada</option>
+              <option>Idioma: Doblada Español</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn-buy-ticket-action" onclick="handleComprarTicket()">
+            <span class="material-symbols-outlined" style="font-size: 20px;">local_activity</span>
+            Comprar Entradas
+          </button>
+        </div>
+
+        <!-- LEYENDA DE DISPONIBILIDAD -->
+        <div class="seats-legend-box">
+          <h4>Disponibilidad de Butacas</h4>
+          <div class="seats-status-row">
+            <div class="seat-status-item"><span class="seat-dot alta"></span> Alta</div>
+            <div class="seat-status-item"><span class="seat-dot media"></span> Media</div>
+            <div class="seat-status-item"><span class="seat-dot baja"></span> Baja</div>
+            <div class="seat-status-item"><span class="seat-dot completa"></span> Completa</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SECCIÓN INFERIOR: SINOPSIS Y TRAILER OFICIAL -->
+    <div class="movie-bottom-content">
+
+      <div class="info-block">
+        <h3><span></span> Sinopsis</h3>
+        <p id="pSinopsis">Cargando descripción de la película...</p>
+      </div>
+
+      <div class="info-block">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+          <h3 style="margin-bottom: 0;"><span></span> Tráiler Oficial</h3>
+          <span
+            style="font-size: 0.72rem; font-weight: 800; color: #a78bfa; background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); padding: 3px 8px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em;">HD
+            1080p</span>
+        </div>
+        <div class="trailer-player-box">
+          <iframe id="pVideoIframe" src="" title="Tráiler Oficial CinePleX"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- SCRIPT DINÁMICO CON TRAILERS OFICIALES DE TODAS LAS PELÍCULAS -->
+  <script>
+    const peliculasDB = {
+      "scary-movie": {
+        id: "scary-movie",
+        titulo: "Scary Movie",
+        duracion: "1h 28m",
+        idioma: "SUB",
+        genero: "Comedia / Parodia • 2D / VIP",
+        rating: "+16",
+        actor1: "Anna Faris",
+        actor2: "Marlon Wayans",
+        sinopsis: "Una parodia hilarante y desenfrenada de los mayores éxitos del cine de terror de los años 90 y principios de los 2000. Un grupo de estudiantes de secundaria es perseguido por un asesino enmascarado muy cómico tras haber atropellado accidentalmente a un hombre el verano pasado.",
+        poster: "https://image.tmdb.org/t/p/w500/8p6cxOT2044sQNvqH2fCv0u8HsV.jpg",
+        youtubeId: "h24CFpQkWDU"
+      },
+      "papita-2": {
+        id: "papita-2",
+        titulo: "Papita, Maní y Tostón 2",
+        duracion: "1h 55m",
+        idioma: "ESP",
+        genero: "Comedia / Romance • 2D / VIP",
+        rating: "ATP",
+        actor1: "Jean Pierre Agostini",
+        actor2: "Juliette Pardau",
+        sinopsis: "La secuela de la película más taquillera en la historia del cine venezolano. Andrés (fanático empedernido de los Leones del Caracas) y Julissa (magallanera hasta la médula) ahora son padres y enfrentan el dilema más grande de sus vidas: ¿de qué equipo será su pequeño hijo?",
+        poster: "https://image.tmdb.org/t/p/w500/tiosoBL56xM80Nf3dKlu5gmTBYa.jpg",
+        youtubeId: "lW49mJzYgM0"
+      },
+      "oppenheimer": {
+        id: "oppenheimer",
+        titulo: "Oppenheimer",
+        duracion: "3h 00m",
+        idioma: "SUB",
+        genero: "Drama / Historia • IMAX / 2D",
+        rating: "+16",
+        actor1: "Cillian Murphy",
+        actor2: "Emily Blunt",
+        sinopsis: "Película biográfica épica dirigida por Christopher Nolan sobre el físico teórico J. Robert Oppenheimer, director del Laboratorio de Los Álamos y el proyecto Manhattan, cuyo invento cambió el curso de la historia humana para siempre.",
+        poster: "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+        youtubeId: "uYPbbksJxIg"
+      },
+      "proyecto-x": {
+        id: "proyecto-x",
+        titulo: "Proyecto X",
+        duracion: "1h 28m",
+        idioma: "SUB",
+        genero: "Comedia / Fiesta • 2D / 4D",
+        rating: "+18",
+        actor1: "Thomas Mann",
+        actor2: "Oliver Cooper",
+        sinopsis: "Tres estudiantes de último año de secundaria aparentemente invisibles deciden organizar la fiesta de cumpleaños más grande y salvaje jamás vista para ganar popularidad. A medida que la noche avanza, el evento se descontrola hasta niveles caóticos e inolvidables.",
+        poster: "https://image.tmdb.org/t/p/w500/lUPDGT3lyRrq8SvWuNWG2DP64bR.jpg",
+        youtubeId: "15YpB34A0Xg"
+      },
+      "avengers-doomsday": {
+        id: "avengers-doomsday",
+        titulo: "Avengers: Doomsday",
+        duracion: "2h 35m",
+        idioma: "SUB",
+        genero: "Acción / Sci-Fi • Preventa IMAX / 4D",
+        rating: "+13",
+        actor1: "Robert Downey Jr.",
+        actor2: "Pedro Pascal",
+        sinopsis: "La quinta entrega de los Vengadores dirigida por los hermanos Russo reúne nuevamente al multiverso de Marvel ante la formidable e implacable amenaza del Doctor Victor von Doom.",
+        poster: "https://image.tmdb.org/t/p/w500/bh2OuKvq19jBHsloUVCfPSZZw81.jpg",
+        youtubeId: "p_K8L52QeA0"
+      },
+      "dune-3": {
+        id: "dune-3",
+        titulo: "Dune: Parte 3",
+        duracion: "2h 45m",
+        idioma: "SUB",
+        genero: "Ciencia Ficción / Épico • Preventa VIP",
+        rating: "+13",
+        actor1: "Timothée Chalamet",
+        actor2: "Zendaya",
+        sinopsis: "Denis Villeneuve concluye la legendaria saga de Paul Atreides en Arrakis con la adaptación de El Mesías de Dune. Paul ahora debe enfrentar la inmensa carga del imperio y una conspiración mortal dentro de su propia corte.",
+        poster: "https://image.tmdb.org/t/p/w500/mX92vaWjBsUX1AWnhUzrrtkgz6V.jpg",
+        youtubeId: "Way9Dexny3w"
+      },
+      "jumanji-4": {
+        id: "jumanji-4",
+        titulo: "Jumanji 4",
+        duracion: "2h 05m",
+        idioma: "ESP",
+        genero: "Aventura / Comedia • Preventa 3D / 4D",
+        rating: "ATP",
+        actor1: "Dwayne Johnson",
+        actor2: "Kevin Hart",
+        sinopsis: "El juego salvaje de Jumanji regresa en su nivel más desafiante. Con un mundo completamente abierto y nuevas mecánicas, la pandilla debe unirse una vez más para sobrevivir a las trampas más ingeniosas de la jungla.",
+        poster: "https://image.tmdb.org/t/p/w500/5QApZVV8FUFlVxQpIK3Ew6cqotq.jpg",
+        youtubeId: "rBxcF-r9Ibs"
+      },
+      "noche-sin-paz-2": {
+        id: "noche-sin-paz-2",
+        titulo: "Noche sin paz 2",
+        duracion: "1h 52m",
+        idioma: "SUB",
+        genero: "Acción / Comedia Negra • Preventa 2D",
+        rating: "+18",
+        actor1: "David Harbour",
+        actor2: "John Leguizamo",
+        sinopsis: "David Harbour vuelve a empuñar el martillo de Santa Claus en una aventura navideña desquiciada, visceral y llena de justicia festiva contra un despiadado sindicato del crimen.",
+        poster: "https://image.tmdb.org/t/p/w500/e8CpMgdyihz9Td7amQDqubPuzfN.jpg",
+        youtubeId: "a53e4HHnx_s"
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const idPelicula = urlParams.get('pelicula') || 'scary-movie';
+    let peliculaActual = null;
+    let puedeComprar = false;
+
+    fetch('catalogo.php', { credentials: 'same-origin' })
+      .then(async (response) => {
+        const catalog = await response.json();
+        if (!response.ok || !catalog.ok) throw new Error(catalog.message || 'No se pudo cargar la película.');
+        const movie = catalog.peliculas.find((item) => item.slug === idPelicula);
+        if (!movie) throw new Error('No encontramos esta película en la cartelera.');
+        peliculaActual = {
+          id: movie.slug,
+          titulo: movie.nombre,
+          duracion: movie.duracion,
+          idioma: 'ESP / SUB',
+          genero: movie.genero,
+          rating: movie.clasificacion,
+          actor1: peliculasDB[idPelicula]?.actor1 || 'Información no disponible',
+          actor2: peliculasDB[idPelicula]?.actor2 || 'Información no disponible',
+          sinopsis: movie.sinopsis,
+          poster: movie.imagen_url,
+          youtubeId: movie.trailer_id
+        };
+        puedeComprar = movie.estado === 'activa'
+          && catalog.funciones.some((show) => show.pelicula_slug === movie.slug);
+
+        document.getElementById('pTitulo').innerText = peliculaActual.titulo;
+        document.getElementById('pDuracion').innerText = peliculaActual.duracion;
+        document.getElementById('pIdiomaBadge').innerText = peliculaActual.idioma;
+        document.getElementById('pActor1').innerText = peliculaActual.actor1;
+        document.getElementById('pActor2').innerText = peliculaActual.actor2;
+        document.getElementById('pSinopsis').innerText = peliculaActual.sinopsis;
+        document.getElementById('pPoster').src = peliculaActual.poster;
+        if (document.getElementById('pGenero')) document.getElementById('pGenero').innerText = peliculaActual.genero;
+        if (document.getElementById('pRating')) document.getElementById('pRating').innerText = peliculaActual.rating;
+        const iframeEl = document.getElementById('pVideoIframe');
+        if (iframeEl && peliculaActual.youtubeId) {
+          iframeEl.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(peliculaActual.youtubeId)}?rel=0&modestbranding=1&enablejsapi=1`;
+        }
+        document.title = `CinePleX - ${peliculaActual.titulo} (Tráiler Oficial)`;
+      })
+      .catch((error) => {
+        document.getElementById('pTitulo').textContent = error.message;
+      });
+
+    // Función del botón Comprar Entradas
+    function handleComprarTicket() {
+      if (!puedeComprar || !peliculaActual) {
+        alert('Esta película no tiene funciones disponibles para comprar.');
+        return;
+      }
+      window.location.href = `comprar-ticket.html?pelicula=${encodeURIComponent(peliculaActual.id)}`;
+    }
+  </script>
+
+  <script src="../assets/js/layout.js?v=20261202-responsive"></script>
+</body>
+
+</html>

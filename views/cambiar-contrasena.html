@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePleX - Cambiar contraseña</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css?v=20261202-responsive-2">
+  <link rel="stylesheet" href="../assets/css/auth.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body>
+  <div id="app-navbar"></div>
+  <main class="auth-wrapper">
+    <div class="auth-container">
+      <div class="auth-form-box">
+        <div class="auth-header">
+          <h1>Cambiar contraseña</h1>
+          <p>Elige una contraseña nueva para tu cuenta.</p>
+        </div>
+        <div id="resetMessage" class="auth-alert-info" role="status" aria-live="polite" hidden></div>
+        <form id="resetForm">
+          <div class="form-group">
+            <label class="form-label" for="newPassword">Nueva contraseña</label>
+            <input class="auth-input" id="newPassword" type="password" minlength="6" autocomplete="new-password" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirmPassword">Confirmar contraseña</label>
+            <input class="auth-input" id="confirmPassword" type="password" minlength="6" autocomplete="new-password" required>
+          </div>
+          <button class="btn-submit-auth" id="resetButton" type="submit">Aceptar</button>
+        </form>
+        <div class="auth-switch"><a href="login.php">Volver a iniciar sesión</a></div>
+      </div>
+    </div>
+  </main>
+  <div id="app-footer"></div>
+  <script src="../assets/js/layout.js?v=20261202-responsive"></script>
+  <script>
+    const resetForm = document.getElementById('resetForm');
+    const resetMessage = document.getElementById('resetMessage');
+    resetForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const password = document.getElementById('newPassword').value;
+      const confirmation = document.getElementById('confirmPassword').value;
+      if (password !== confirmation) {
+        resetMessage.hidden = false;
+        resetMessage.className = 'auth-alert-error';
+        resetMessage.textContent = 'Las contraseñas no coinciden.';
+        return;
+      }
+
+      const button = document.getElementById('resetButton');
+      button.disabled = true;
+      try {
+        const response = await fetch('password_recovery.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'reset', password, confirmation })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.message || 'No se pudo cambiar la contraseña.');
+        resetForm.hidden = true;
+        resetMessage.hidden = false;
+        resetMessage.className = 'auth-alert-success';
+        resetMessage.textContent = result.message;
+        sessionStorage.removeItem('cineplex_recovery_email');
+        setTimeout(() => { window.location.href = 'login.php'; }, 1800);
+      } catch (error) {
+        resetMessage.hidden = false;
+        resetMessage.className = 'auth-alert-error';
+        resetMessage.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

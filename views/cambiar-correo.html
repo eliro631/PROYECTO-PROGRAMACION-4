@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePleX - Editar información</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css?v=20261202-responsive-2">
+  <link rel="stylesheet" href="../assets/css/auth.css?v=20261202">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <style>
+    [hidden] { display: none !important; }
+    .account-edit-panel, .email-edit-panel, .email-edit-panel form { animation: account-panel-enter .34s ease-out both; }
+    #resendEmailCodeButton { margin-top: .65rem; }
+    .account-edit-visual {
+      background: linear-gradient(160deg, rgba(91, 33, 182, .48), rgba(13, 8, 20, .64)),
+        url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+    }
+    .account-details { margin: 0; }
+    .account-detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .account-detail-row dt {
+      color: var(--text-muted);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .account-detail-row dd { min-width: 0; margin: 0; color: var(--text-white); font-weight: 650; text-align: right; }
+    .account-email-action {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .5rem .65rem;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--primary-light);
+      font: inherit;
+      font-size: .86rem;
+      font-weight: 750;
+      max-width: 100%;
+      cursor: pointer;
+      transition: background-color .22s ease, border-color .22s ease, transform .22s ease;
+    }
+    .account-email-action span { overflow-wrap: anywhere; }
+    .account-email-action:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-color);
+      background: rgba(139, 92, 246, .1);
+    }
+    .account-email-action svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .email-edit-caption { display: block; margin-top: .2rem; color: var(--text-muted); font-size: .7rem; }
+    .email-edit-panel { margin-top: 1rem; }
+    .email-edit-back { margin-top: .8rem; }
+    .email-change-message { animation: account-panel-enter .24s ease-out both; }
+    @keyframes account-panel-enter {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .account-edit-panel, .email-edit-panel, .email-edit-panel form, .email-change-message { animation: none; }
+      .account-email-action { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-navbar"></div>
+  <main class="auth-wrapper">
+    <div class="auth-container">
+      <div class="auth-form-box">
+        <div class="auth-header">
+          <h1>Editar información</h1>
+          <p>Revisa tus datos de cuenta. Solo puedes actualizar el correo electrónico.</p>
+        </div>
+
+        <div id="accountLoadStatus" class="auth-alert-info" role="status" aria-live="polite">Cargando la información de tu cuenta...</div>
+        <a id="loginFromEdit" class="btn-secondary-auth" href="login.php" hidden>Iniciar sesión</a>
+
+        <section id="accountEditPanel" class="account-edit-panel" aria-label="Información de mi cuenta" hidden>
+          <dl class="account-details">
+            <div class="account-detail-row">
+              <dt>Nombre</dt>
+              <dd id="accountFirstName">—</dd>
+            </div>
+            <div class="account-detail-row">
+              <dt>Apellido</dt>
+              <dd id="accountLastName">—</dd>
+            </div>
+            <div class="account-detail-row">
+              <dt>Cédula</dt>
+              <dd id="accountIdentification">—</dd>
+            </div>
+            <div class="account-detail-row">
+              <dt>Correo electrónico</dt>
+              <dd>
+                <button type="button" class="account-email-action" id="openEmailEditor" aria-expanded="false" aria-controls="emailEditPanel">
+                  <span id="accountEmail">—</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Editar correo">
+                    <path d="m16 4 4 4"></path>
+                    <path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"></path>
+                  </svg>
+                </button>
+                <span class="email-edit-caption">Pulsa para cambiar</span>
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="emailEditPanel" class="email-edit-panel" aria-label="Cambiar correo" hidden>
+          <div id="emailChangeMessage" class="auth-alert-info email-change-message" role="status" aria-live="polite" hidden></div>
+          <form id="requestEmailForm">
+            <div class="form-group">
+              <label class="form-label" for="newEmail">Nuevo correo electrónico</label>
+              <input class="auth-input" id="newEmail" type="email" autocomplete="email" maxlength="150" required>
+            </div>
+            <button class="btn-submit-auth" type="submit" id="sendEmailCodeButton">Enviar código de verificación</button>
+          </form>
+          <form id="verifyEmailForm" hidden>
+            <p class="auth-hint" id="emailDestination"></p>
+            <div class="form-group">
+              <label class="form-label" for="emailChangeCode">Código de 6 dígitos</label>
+              <input class="auth-input" id="emailChangeCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+            </div>
+            <button class="btn-submit-auth" type="submit" id="confirmEmailButton">Confirmar cambio</button>
+            <button class="btn-secondary-auth" type="button" id="resendEmailCodeButton" hidden>Reenviar código</button>
+            <button class="btn-secondary-auth" type="button" id="changeEmailAddressButton" hidden>Usar otra dirección</button>
+            <p class="auth-hint" id="emailCountdown" aria-live="polite"></p>
+          </form>
+          <button type="button" class="btn-secondary-auth email-edit-back" id="backToAccountButton">Volver a mi información</button>
+        </section>
+
+        <div class="auth-switch">
+          <a href="perfil.html?tab=datos">Volver a la información de mi cuenta</a>
+        </div>
+      </div>
+      <div class="auth-visual account-edit-visual">
+        <span class="auth-visual-badge">Tu cuenta CinePleX</span>
+        <div class="auth-visual-content">
+          <h2>Tu experiencia, a tu manera.</h2>
+          <p>Mantén tus datos al día y disfruta cada visita con la tranquilidad de tener tu cuenta protegida.</p>
+        </div>
+        <div class="auth-visual-footer">Tu próxima historia comienza aquí.</div>
+      </div>
+    </div>
+  </main>
+  <div id="app-footer"></div>
+  <script src="../assets/js/layout.js?v=20261202-responsive"></script>
+  <script>
+    const accountLoadStatus = document.getElementById('accountLoadStatus');
+    const accountEditPanel = document.getElementById('accountEditPanel');
+    const emailEditPanel = document.getElementById('emailEditPanel');
+    const openEmailEditorButton = document.getElementById('openEmailEditor');
+    const backToAccountButton = document.getElementById('backToAccountButton');
+    const loginFromEdit = document.getElementById('loginFromEdit');
+    const requestEmailForm = document.getElementById('requestEmailForm');
+    const verifyEmailForm = document.getElementById('verifyEmailForm');
+    const newEmailInput = document.getElementById('newEmail');
+    const emailChangeCodeInput = document.getElementById('emailChangeCode');
+    const emailChangeMessage = document.getElementById('emailChangeMessage');
+    const resendEmailCodeButton = document.getElementById('resendEmailCodeButton');
+    const changeEmailAddressButton = document.getElementById('changeEmailAddressButton');
+    const emailCountdown = document.getElementById('emailCountdown');
+    let countdownTimer;
+
+    function showEmailChangeMessage(text, isError) {
+      emailChangeMessage.hidden = false;
+      emailChangeMessage.className = `email-change-message ${isError ? 'auth-alert-error' : 'auth-alert-info'}`;
+      emailChangeMessage.textContent = text;
+    }
+
+    function showEmailEditor(visible) {
+      emailEditPanel.hidden = !visible;
+      accountEditPanel.hidden = visible;
+      openEmailEditorButton.setAttribute('aria-expanded', visible ? 'true' : 'false');
+      if (visible && !verifyEmailForm.hidden) {
+        emailChangeCodeInput.focus();
+      } else if (visible) {
+        newEmailInput.focus();
+      }
+    }
+
+    async function loadAccountInformation() {
+      try {
+        const response = await fetch('perfil_data.php', {
+          credentials: 'same-origin',
+          cache: 'no-store'
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok || !result.user) {
+          accountLoadStatus.className = 'auth-alert-error';
+          accountLoadStatus.textContent = result.message || 'No se pudo cargar la información de tu cuenta.';
+          loginFromEdit.hidden = response.status !== 401;
+          return;
+        }
+
+        const user = result.user;
+        document.getElementById('accountFirstName').textContent = user.nombre || '—';
+        document.getElementById('accountLastName').textContent = user.apellido || '—';
+        document.getElementById('accountIdentification').textContent = user.cedula || '—';
+        document.getElementById('accountEmail').textContent = user.email || '—';
+        accountLoadStatus.hidden = true;
+        accountEditPanel.hidden = false;
+
+        const pendingEmail = sessionStorage.getItem('cineplex_email_change_email');
+        if (pendingEmail) {
+          newEmailInput.value = pendingEmail;
+          newEmailInput.readOnly = true;
+          requestEmailForm.hidden = true;
+          verifyEmailForm.hidden = false;
+          document.getElementById('emailDestination').textContent = `Enviamos el código a ${pendingEmail}.`;
+          const sentAt = Number(sessionStorage.getItem('cineplex_email_change_sent_at'));
+          startEmailCountdown(Math.max(0, 60 - Math.floor((Date.now() - sentAt) / 1000)));
+          showEmailEditor(true);
+        }
+      } catch (error) {
+        accountLoadStatus.className = 'auth-alert-error';
+        accountLoadStatus.textContent = error.message || 'No se pudo cargar la información de tu cuenta.';
+      }
+    }
+
+    function startEmailCountdown(seconds) {
+      clearInterval(countdownTimer);
+      let remaining = Math.max(0, seconds);
+      resendEmailCodeButton.hidden = remaining === 0;
+      changeEmailAddressButton.hidden = remaining !== 0;
+      emailCountdown.textContent = remaining ? `Puedes solicitar otro código en ${remaining} s.` : '';
+      if (!remaining) return;
+
+      countdownTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(countdownTimer);
+          emailCountdown.textContent = '';
+          resendEmailCodeButton.hidden = false;
+          changeEmailAddressButton.hidden = false;
+        } else {
+          emailCountdown.textContent = `Puedes solicitar otro código en ${remaining} s.`;
+        }
+      }, 1000);
+    }
+
+    async function sendEmailCode() {
+      const email = newEmailInput.value.trim();
+      const response = await fetch('email_change.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ action: 'request', email })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        if (result.wait_seconds) startEmailCountdown(result.wait_seconds);
+        throw new Error(result.message || 'No se pudo enviar el código.');
+      }
+
+      sessionStorage.setItem('cineplex_email_change_email', email);
+      sessionStorage.setItem('cineplex_email_change_sent_at', String(Date.now()));
+      requestEmailForm.hidden = true;
+      verifyEmailForm.hidden = false;
+      newEmailInput.readOnly = true;
+      document.getElementById('emailDestination').textContent = `Enviamos el código a ${email}.`;
+      emailChangeCodeInput.focus();
+      startEmailCountdown(60);
+      showEmailChangeMessage(result.message, false);
+    }
+
+    openEmailEditorButton.addEventListener('click', () => showEmailEditor(true));
+    backToAccountButton.addEventListener('click', () => showEmailEditor(false));
+
+    requestEmailForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.getElementById('sendEmailCodeButton');
+      button.disabled = true;
+      try {
+        await sendEmailCode();
+      } catch (error) {
+        showEmailChangeMessage(error.message || 'No se pudo enviar el código.', true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    resendEmailCodeButton.addEventListener('click', async () => {
+      resendEmailCodeButton.disabled = true;
+      try {
+        await sendEmailCode();
+        emailChangeCodeInput.value = '';
+      } catch (error) {
+        showEmailChangeMessage(error.message || 'No se pudo reenviar el código.', true);
+      } finally {
+        resendEmailCodeButton.disabled = false;
+      }
+    });
+
+    changeEmailAddressButton.addEventListener('click', () => {
+      clearInterval(countdownTimer);
+      sessionStorage.removeItem('cineplex_email_change_email');
+      sessionStorage.removeItem('cineplex_email_change_sent_at');
+      emailChangeCodeInput.value = '';
+      newEmailInput.readOnly = false;
+      verifyEmailForm.hidden = true;
+      requestEmailForm.hidden = false;
+      emailCountdown.textContent = '';
+      showEmailChangeMessage('Ingresa la nueva dirección. El código anterior dejará de ser válido al solicitar otro.', false);
+      newEmailInput.focus();
+    });
+
+    verifyEmailForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.getElementById('confirmEmailButton');
+      button.disabled = true;
+      try {
+        const response = await fetch('email_change.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ action: 'verify', code: emailChangeCodeInput.value.trim() })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) {
+          showEmailChangeMessage(result.message || 'No se pudo verificar el código.', true);
+          if (result.message && (result.message.includes('venció') || result.message.includes('intentos permitidos'))) {
+            resendEmailCodeButton.hidden = false;
+            changeEmailAddressButton.hidden = false;
+            clearInterval(countdownTimer);
+            emailCountdown.textContent = '';
+          }
+          return;
+        }
+
+        sessionStorage.removeItem('cineplex_email_change_email');
+        sessionStorage.removeItem('cineplex_email_change_sent_at');
+        showEmailChangeMessage('¡Tu correo se actualizó correctamente! Volverás a la información de tu cuenta.', false);
+        window.setTimeout(() => window.location.replace('perfil.html?tab=datos'), 1200);
+      } catch (error) {
+        showEmailChangeMessage(error.message || 'No se pudo verificar el código. Inténtalo de nuevo.', true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    loadAccountInformation();
+  </script>
+</body>
+</html>
