@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePleX - Inicio</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css?v=20261202-responsive-2">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261202-responsive-2">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <style>
+    /* Estilos para las flechas y desplazamiento horizontal en las secciones */
+    .section-nav-arrows {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .btn-section-arrow {
+      background: #14141d;
+      border: 1px solid #282836;
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      user-select: none;
+    }
+
+    .btn-section-arrow:hover {
+      background-color: #6d28d9;
+      border-color: #8b5cf6;
+      color: #ffffff;
+      transform: scale(1.08);
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.4);
+    }
+
+    .btn-section-arrow:active {
+      transform: scale(0.95);
+    }
+
+    .movies-grid-scroll {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 4.5rem) / 4);
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+
+    .movies-grid-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .movies-grid-scroll .movie-card-item {
+      min-width: 260px;
+      scroll-snap-align: start;
+    }
+
+    @media (max-width: 1024px) {
+      .movies-grid-scroll {
+        grid-auto-columns: calc((100% - 1.5rem) / 2);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .movies-grid-scroll {
+        grid-auto-columns: 85%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- APPBAR INYECTADO POR LAYOUT.JS -->
+  <div id="app-navbar"></div>
+
+  <!-- ================= HERO BANNER SLIDER (4 IMÁGENES / AUTO-ROTACIÓN 5S) ================= -->
+  <section class="hero-banner-container">
+    <div class="hero-banner-card" id="heroBannerCard">
+
+      <!-- SLIDE 1: Oppenheimer -->
+      <div class="hero-slide active"
+        style="background-image: linear-gradient(90deg, #0d0814 30%, rgba(13, 8, 20, 0.6) 65%, rgba(13, 8, 20, 0.15) 100%), url('../assets/img/peliculas/oppenheimer.jpg');">
+        <div class="banner-content-left">
+          <span class="banner-subtitle">En Cartelera</span>
+          <h1 class="banner-title">Oppenheimer</h1>
+          <p class="banner-tagline">El fenómeno cinematográfico galardonado en formato IMAX 70mm</p>
+          <div class="banner-dates">Funciones de Tarde y Noche - Salas IMAX & 2D</div>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <a href="comprar-ticket.html?pelicula=oppenheimer" class="btn-banner-buy">Comprar Entradas</a>
+            <a href="detalle.html?pelicula=oppenheimer" class="btn-banner-trailer"
+              style="display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 0.72rem 1.4rem; border-radius: 9999px; text-decoration: none; font-weight: 700; font-size: 0.85rem; backdrop-filter: blur(8px); transition: all 0.25s ease;">
+              Ver Tráiler
+            </a>
+          </div>
+        </div>
+
+        <div class="banner-price-card">
+          <span class="banner-price-label">Entrada IMAX</span>
+          <div class="banner-price-value">$8.500</div>
+          <span class="banner-price-sub">Sonido Dolby Atmos 7.1</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: Dune: Parte 3 -->
+      <div class="hero-slide"
+        style="background-image: linear-gradient(90deg, #0d0814 30%, rgba(13, 8, 20, 0.6) 65%, rgba(13, 8, 20, 0.15) 100%), url('../assets/img/peliculas/dune-3.jpg');">
+        <div class="banner-content-left">
+          <span class="banner-subtitle">Preventa Exclusiva</span>
+          <h1 class="banner-title">Dune: Parte 3</h1>
+          <p class="banner-tagline">El cierre épico de la saga mesiánica en formato IMAX y 4D</p>
+          <div class="banner-dates">Preventa Especial - Salas VIP & 4D</div>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <a href="comprar-ticket.html?pelicula=dune-3" class="btn-banner-buy">Reservar Butaca</a>
+            <a href="detalle.html?pelicula=dune-3" class="btn-banner-trailer"
+              style="display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 0.72rem 1.4rem; border-radius: 9999px; text-decoration: none; font-weight: 700; font-size: 0.85rem; backdrop-filter: blur(8px); transition: all 0.25s ease;">
+              Ver Tráiler
+            </a>
+          </div>
+        </div>
+
+        <div class="banner-price-card">
+          <span class="banner-price-label">Preventa VIP</span>
+          <div class="banner-price-value">$9.000</div>
+          <span class="banner-price-sub">Butacas Reclinables VIP</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: Proyecto X -->
+      <div class="hero-slide"
+        style="background-image: linear-gradient(90deg, #0d0814 30%, rgba(13, 8, 20, 0.6) 65%, rgba(13, 8, 20, 0.15) 100%), url('../assets/img/peliculas/proyecto-x.jpg');">
+        <div class="banner-content-left">
+          <span class="banner-subtitle">Éxito en Cartelera</span>
+          <h1 class="banner-title">Proyecto X</h1>
+          <p class="banner-tagline">La fiesta más épica e inolvidable con sonido envolvente en pantalla gigante</p>
+          <div class="banner-dates">Funciones Exclusivas de Noche</div>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <a href="comprar-ticket.html?pelicula=proyecto-x" class="btn-banner-buy">Comprar Entradas</a>
+            <a href="detalle.html?pelicula=proyecto-x" class="btn-banner-trailer"
+              style="display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 0.72rem 1.4rem; border-radius: 9999px; text-decoration: none; font-weight: 700; font-size: 0.85rem; backdrop-filter: blur(8px); transition: all 0.25s ease;">
+              Ver Tráiler
+            </a>
+          </div>
+        </div>
+
+        <div class="banner-price-card">
+          <span class="banner-price-label">Entrada General</span>
+          <div class="banner-price-value">$7.000</div>
+          <span class="banner-price-sub">Butacas seleccionables</span>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: Avengers: Doomsday -->
+      <div class="hero-slide"
+        style="background-image: linear-gradient(90deg, #0d0814 30%, rgba(13, 8, 20, 0.6) 65%, rgba(13, 8, 20, 0.15) 100%), url('../assets/img/peliculas/avengers-doomsday.jpg');">
+        <div class="banner-content-left">
+          <span class="banner-subtitle">Preventa Exclusiva</span>
+          <h1 class="banner-title">Avengers: Doomsday</h1>
+          <p class="banner-tagline">El regreso de Robert Downey Jr. como el temible Doctor Doom</p>
+          <div class="banner-dates">Asegura tus boletos en preventa anticipada</div>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <a href="comprar-ticket.html?pelicula=avengers-doomsday" class="btn-banner-buy">Reservar Butaca</a>
+            <a href="detalle.html?pelicula=avengers-doomsday" class="btn-banner-trailer"
+              style="display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 0.72rem 1.4rem; border-radius: 9999px; text-decoration: none; font-weight: 700; font-size: 0.85rem; backdrop-filter: blur(8px); transition: all 0.25s ease;">
+              Ver Tráiler
+            </a>
+          </div>
+        </div>
+
+        <div class="banner-price-card">
+          <span class="banner-price-label">Preventa VIP</span>
+          <div class="banner-price-value">$9.500</div>
+          <span class="banner-price-sub">Incluye póster conmemorativo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicadores (exactamente 4 puntos) -->
+    <div class="slider-dots" id="heroSliderDots">
+      <div class="dot active" data-slide="0" title="Slide 1"></div>
+      <div class="dot" data-slide="1" title="Slide 2"></div>
+      <div class="dot" data-slide="2" title="Slide 3"></div>
+      <div class="dot" data-slide="3" title="Slide 4"></div>
+    </div>
+  </section>
+
+  <!-- ================= SECCIÓN 1: PELÍCULAS EN CARTELERA ================= -->
+  <section class="movies-section" id="cartelera">
+    <div class="movies-section-header" style="display: flex; align-items: center; justify-content: space-between;">
+      <div class="movies-title-wrapper" style="margin-bottom: 0;">
+        <h2>Películas en Cartelera</h2>
+        <span class="badge-purple">Destacado</span>
+      </div>
+      <div class="section-nav-arrows">
+        <button type="button" class="btn-section-arrow" onclick="scrollSeccion('carteleraGrid', -1)"
+          title="Anterior">‹</button>
+        <button type="button" class="btn-section-arrow" onclick="scrollSeccion('carteleraGrid', 1)"
+          title="Siguiente">›</button>
+      </div>
+    </div>
+
+    <!-- BARRA DE FILTROS -->
+    <div class="movies-filters-bar" style="margin-top: 1.5rem;">
+      <div class="filter-label">
+        <svg class="filter-label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+        </svg>
+        <span>Filtrar por:</span>
+      </div>
+
+      <div class="movies-filters">
+        <button class="filter-dropdown-btn">
+          <svg class="btn-filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+            <line x1="7" y1="2" x2="7" y2="22"></line>
+            <line x1="17" y1="2" x2="17" y2="22"></line>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+          </svg>
+          <span>Formatos</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <button class="filter-dropdown-btn">
+          <svg class="btn-filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>Idioma</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Carrusel de 4 Películas en Cartelera -->
+    <div class="movies-grid-scroll" id="carteleraGrid">
+      <a href="comprar-ticket.html?pelicula=scary-movie" class="movie-card-item" style="text-decoration: none;"
+        title="Seleccionar y comprar entradas para Scary Movie">
+        <div class="movie-poster-box"
+          style="background-image: url('../assets/img/peliculas/scary-movie.jpg');">
+          <div class="movie-top-badges">
+            <span class="movie-age-rating age-18">+16</span>
+            <span class="movie-duration">1h 28m</span>
+          </div>
+          <div class="movie-card-overlay">
+            <h4>Scary Movie</h4>
+            <p>Comedia / Parodia • 2D / VIP</p>
+            <div style="margin-top: 6px;">
+              <span
+                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='detalle.html?pelicula=scary-movie';"
+                style="display: inline-flex; align-items: center; gap: 4px; background: rgba(139, 92, 246, 0.25); border: 1px solid rgba(139, 92, 246, 0.5); color: #e9d5ff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; cursor: pointer;">
+                ▶ Ver Tráiler
+              </span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="comprar-ticket.html?pelicula=papita-2" class="movie-card-item" style="text-decoration: none;"
+        title="Seleccionar y comprar entradas para Papita, Maní y Tostón 2">
+        <div class="movie-poster-box"
+          style="background-image: url('../assets/img/peliculas/papita-2.jpg');">
+          <div class="movie-top-badges">
+            <span class="movie-age-rating">ATP</span>
+            <span class="movie-duration">1h 55m</span>
+          </div>
+          <div class="movie-card-overlay">
+            <h4>Papita, Maní y Tostón 2</h4>
+            <p>Comedia / Romance • 2D / VIP</p>
+            <div style="margin-top: 6px;">
+              <span
+                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='detalle.html?pelicula=papita-2';"
+                style="display: inline-flex; align-items: center; gap: 4px; background: rgba(139, 92, 246, 0.25); border: 1px solid rgba(139, 92, 246, 0.5); color: #e9d5ff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; cursor: pointer;">
+                ▶ Ver Tráiler
+              </span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="comprar-ticket.html?pelicula=oppenheimer" class="movie-card-item" style="text-decoration: none;"
+        title="Seleccionar y comprar entradas para Oppenheimer">
+        <div class="movie-poster-box"
+          style="background-image: url('../assets/img/peliculas/oppenheimer.jpg');">
+          <div class="movie-top-badges">
+            <span class="movie-age-rating">+16</span>
+            <span class="movie-duration">3h 00m</span>
+          </div>
+          <div class="movie-card-overlay">
+            <h4>Oppenheimer</h4>
+            <p>Drama / Historia • IMAX / 2D</p>
+            <div style="margin-top: 6px;">
+              <span
+                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='detalle.html?pelicula=oppenheimer';"
+                style="display: inline-flex; align-items: center; gap: 4px; background: rgba(139, 92, 246, 0.25); border: 1px solid rgba(139, 92, 246, 0.5); color: #e9d5ff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; cursor: pointer;">
+                ▶ Ver Tráiler
+              </span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="comprar-ticket.html?pelicula=proyecto-x" class="movie-card-item" style="text-decoration: none;"
+        title="Seleccionar y comprar entradas para Proyecto X">
+        <div class="movie-poster-box"
+          style="background-image: url('../assets/img/peliculas/proyecto-x.jpg');">
+          <div class="movie-top-badges">
+            <span class="movie-age-rating age-18">+18</span>
+            <span class="movie-duration">1h 28m</span>
+          </div>
+          <div class="movie-card-overlay">
+            <h4>Proyecto X</h4>
+            <p>Comedia / Fiesta • 2D / 4D</p>
+            <div style="margin-top: 6px;">
+              <span
+                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='detalle.html?pelicula=proyecto-x';"
+                style="display: inline-flex; align-items: center; gap: 4px; background: rgba(139, 92, 246, 0.25); border: 1px solid rgba(139, 92, 246, 0.5); color: #e9d5ff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; cursor: pointer;">
+                ▶ Ver Tráiler
+              </span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= SECCIÓN 2: PREVENTA ================= -->
+  <section class="movies-section" id="preventa">
+    <div class="movies-section-header" style="display: flex; align-items: center; justify-content: space-between;">
+      <div>
+        <div class="movies-title-wrapper" style="margin-bottom: 0.2rem;">
+          <h2>Preventa Exclusiva</h2>
+          <span class="badge-purple">Preventa Activa</span>
+        </div>
+        <p class="section-subtitle">Asegura tus mejores asientos antes del día de estreno en nuestra sala.</p>
+      </div>
+      <div class="section-nav-arrows">
+        <button type="button" class="btn-section-arrow" onclick="scrollSeccion('preventaGrid', -1)"
+          title="Anterior">‹</button>
+        <button type="button" class="btn-section-arrow" onclick="scrollSeccion('preventaGrid', 1)"
+          title="Siguiente">›</button>
+      </div>
+    </div>
+
+    <!-- Carrusel de 4 Películas en Preventa -->
+    <div class="movies-grid-scroll" id="preventaGrid" style="margin-top: 1.5rem;">
+      <a href="comprar-ticket.html?pelicula=avengers-doomsday" class="movie-card-item" style="text-decoration: none;"
+        title="Comprar preventa para Avengers: Doomsday">
+        <div class="movie-poster-box"
+          style="background-image: url('../assets/img/peliculas/avengers-doomsday.jpg');">
+          <div class="movie-top-badges">
+            <span class="movie-presale-badge">Preventa</span>
+            <span class="movie-duration">2h 35m</span>
+          </div>
+          <div class="movie-card-overlay">
+            <h4>Avengers: Doomsday</h4>
+            <p>Estreno Exclusivo • IMAX / 3D / 4D</p>
+            <div style="margin-top: 6px;">
+              <span
+                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='detalle.html?pelicula=avengers-doomsday';"
+                style="display: inline-flex; align-items: center; gap: 4px; background: rgba(139, 92, 246, 0.25); border: 1px solid rgba(139, 92, 246, 0.5); color: #e9d5ff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; cursor: pointer;">
+                ▶ Ver Tráiler
+              </span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="comprar-ticket.html?pelicula=dune-3" class="movie-card-item" style="text-decoration: none;"
+        title="Comprar preventa para Dune: Parte 3">
+        <div class="movie-poster-box"
+          style="background-image: url('../assets/img/peliculas/dune-3.jpg');">
+          <div class="movie-top-badges">
+            <span class="movie-presale-badge">Preventa</span>
+            <span class="movie-duration">2h 45m</span>
+          </div>
+          <div class="movie-card-overlay">
+            <h4>Dune: Parte 3</h4>
+            <p>Estreno Exclusivo • IMAX / VIP</p>
+            <div style="margin-top: 6px;">
+              <span
+                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='detalle.html?pelicula=dune-3';"
+                style="display: inline-flex; align-items: center; gap: 4px; background: rgba(139, 92, 246, 0.25); border: 1px solid rgba(139, 92, 246, 0.5); color: #e9d5ff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; cursor: pointer;">
+                ▶ Ver Tráiler
+              </span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="comprar-ticket.html?pelicula=jumanji-4" class="movie-card-item" style="text-decoration: none;"
+        title="Comprar preventa para Jumanji 4">
+        <div class="movie-poster-box"
+          style="background-image: url('../assets/img/peliculas/jumanji-4.jpg');">
+          <div class="movie-top-badges">
+            <span class="movie-presale-badge">Preventa</span>
+            <span class="movie-duration">2h 05m</span>
+          </div>
+          <div class="movie-card-overlay">
+            <h4>Jumanji 4</h4>
+            <p>Estreno Exclusivo • 2D / 3D / 4D</p>
+            <div style="margin-top: 6px;">
+              <span
+                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='detalle.html?pelicula=jumanji-4';"
+                style="display: inline-flex; align-items: center; gap: 4px; background: rgba(139, 92, 246, 0.25); border: 1px solid rgba(139, 92, 246, 0.5); color: #e9d5ff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; cursor: pointer;">
+                ▶ Ver Tráiler
+              </span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="comprar-ticket.html?pelicula=noche-sin-paz-2" class="movie-card-item" style="text-decoration: none;"
+        title="Comprar preventa para Noche sin paz 2">
+        <div class="movie-poster-box"
+          style="background-image: url('../assets/img/peliculas/noche-sin-paz-2.jpg');">
+          <div class="movie-top-badges">
+            <span class="movie-presale-badge">Preventa</span>
+            <span class="movie-duration">1h 52m</span>
+          </div>
+          <div class="movie-card-overlay">
+            <h4>Noche sin paz 2</h4>
+            <p>Estreno Exclusivo • Acción / Comedia Negra • +18</p>
+            <div style="margin-top: 6px;">
+              <span
+                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='detalle.html?pelicula=noche-sin-paz-2';"
+                style="display: inline-flex; align-items: center; gap: 4px; background: rgba(139, 92, 246, 0.25); border: 1px solid rgba(139, 92, 246, 0.5); color: #e9d5ff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; cursor: pointer;">
+                ▶ Ver Tráiler
+              </span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= SECCIÓN 3: PRÓXIMAMENTE ================= -->
+  <section class="movies-section" id="proximamente">
+    <div class="movies-section-header" style="display: flex; align-items: center; justify-content: space-between;">
+      <div>
+        <div class="movies-title-wrapper" style="margin-bottom: 0.2rem;">
+          <h2>Próximamente</h2>
+          <span class="badge-purple">Próximos Estrenos</span>
+        </div>
+        <p class="section-subtitle">Lanzamientos confirmados que llegarán muy pronto a CinePleX.</p>
+      </div>
+      <div class="section-nav-arrows">
+        <button type="button" class="btn-section-arrow" onclick="scrollSeccion('proximamenteGrid', -1)"
+          title="Anterior">‹</button>
+        <button type="button" class="btn-section-arrow" onclick="scrollSeccion('proximamenteGrid', 1)"
+          title="Siguiente">›</button>
+      </div>
+    </div>
+
+    <!-- Carrusel de 4 Próximos Estrenos -->
+    <div class="movies-grid-scroll" id="proximamenteGrid" style="margin-top: 1.5rem;">
+      <div class="movie-card-item">
+        <div class="movie-poster-box"
+          style="background-image: url('../assets/img/peliculas/shrek-5.jpg');">
+          <div class="movie-top-badges">
+            <span class="movie-release-date">Próximamente</span>
+          </div>
+          <div class="movie-card-overlay">
+            <h4>Shrek 5</h4>
+            <p>Animación / Aventura • DreamWorks</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="movie-card-item">
+        <div class="movie-poster-box"
+          style="background-image: url('../assets/img/peliculas/frozen-3.jpg');">
+          <div class="movie-top-badges">
+            <span class="movie-release-date">Próximamente</span>
+          </div>
+          <div class="movie-card-overlay">
+            <h4>Frozen III</h4>
+            <p>Animación / Musical • Disney 3D</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="movie-card-item">
+        <div class="movie-poster-box"
+          style="background-image: url('../assets/img/peliculas/hunt-for-gollum.jpg');">
+          <div class="movie-top-badges">
+            <span class="movie-release-date">Próximamente</span>
+          </div>
+          <div class="movie-card-overlay">
+            <h4>The Lord of the Rings: The Hunt for Gollum</h4>
+            <p>Fantasía / Épico • IMAX</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="movie-card-item">
+        <div class="movie-poster-box"
+          style="background-image: url('../assets/img/peliculas/avengers-secret-wars.jpg');">
+          <div class="movie-top-badges">
+            <span class="movie-release-date">Próximamente</span>
+          </div>
+          <div class="movie-card-overlay">
+            <h4>Avengers: Secret Wars</h4>
+            <p>Acción / Sci-Fi • Marvel Studios</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER INYECTADO POR LAYOUT.JS -->
+  <div id="app-footer"></div>
+
+  <!-- SCRIPT PARA MOVER LAS FLECHAS CON BUCLE SUAVE CONTINUO -->
+  <script>
+    function scrollSeccion(elementId, direccion) {
+      const contenedor = document.getElementById(elementId);
+      if (!contenedor) return;
+
+      const firstCard = contenedor.querySelector('.movie-card-item');
+      const cardWidth = firstCard ? (firstCard.getBoundingClientRect().width + 24) : 300;
+      const step = cardWidth * 2; // Desplaza 2 tarjetas suavemente
+      const maxScroll = contenedor.scrollWidth - contenedor.clientWidth;
+
+      if (direccion > 0) {
+        // Hacia adelante
+        if (contenedor.scrollLeft >= maxScroll - 20) {
+          contenedor.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          contenedor.scrollBy({ left: step, behavior: 'smooth' });
+        }
+      } else {
+        // Hacia atrás
+        if (contenedor.scrollLeft <= 20) {
+          contenedor.scrollTo({ left: maxScroll, behavior: 'smooth' });
+        } else {
+          contenedor.scrollBy({ left: -step, behavior: 'smooth' });
+        }
+      }
+    }
+  </script>
+
+  <script src="../assets/js/layout.js?v=20261202-responsive"></script>
+  <script src="../assets/js/slider.js"></script>
+  <script src="../assets/js/home.js?v=20261201"></script>
+</body>
+
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePleX - Recuperar contraseña</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css?v=20261202-responsive-2">
+  <link rel="stylesheet" href="../assets/css/auth.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body>
+  <div id="app-navbar"></div>
+  <main class="auth-wrapper">
+    <div class="auth-container">
+      <div class="auth-form-box">
+        <div class="auth-header">
+          <h1>Recuperar contraseña</h1>
+          <p>Te enviaremos un código que vence en 1 minuto.</p>
+        </div>
+        <div id="recoveryMessage" class="auth-alert-info" role="status" aria-live="polite" hidden></div>
+        <form id="requestForm">
+          <div class="form-group">
+            <label class="form-label" for="recoveryEmail">Correo registrado</label>
+            <input class="auth-input" id="recoveryEmail" type="email" autocomplete="email" required>
+          </div>
+          <button class="btn-submit-auth" type="submit" id="sendCodeButton">Enviar código</button>
+        </form>
+        <form id="verifyForm" hidden>
+          <div class="form-group">
+            <label class="form-label" for="recoveryCode">Código de 6 dígitos</label>
+            <input class="auth-input" id="recoveryCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+          </div>
+          <button class="btn-submit-auth" type="submit" id="verifyCodeButton">Verificar código</button>
+          <button type="button" class="btn-secondary-auth" id="resendCodeButton" hidden>Reenviar código</button>
+          <p class="auth-hint" id="countdownText" aria-live="polite"></p>
+        </form>
+        <div class="auth-switch"><a href="login.php">Volver a iniciar sesión</a></div>
+      </div>
+    </div>
+  </main>
+  <div id="app-footer"></div>
+  <script src="../assets/js/layout.js?v=20261202-responsive"></script>
+  <script>
+    const requestForm = document.getElementById('requestForm');
+    const verifyForm = document.getElementById('verifyForm');
+    const emailInput = document.getElementById('recoveryEmail');
+    const message = document.getElementById('recoveryMessage');
+    const resendButton = document.getElementById('resendCodeButton');
+    const countdownText = document.getElementById('countdownText');
+    let countdownTimer;
+
+    function showMessage(text, isError) {
+      message.hidden = false;
+      message.className = isError ? 'auth-alert-error' : 'auth-alert-info';
+      message.textContent = text;
+    }
+
+    async function sendRequest() {
+      const response = await fetch('password_recovery.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'request', email: emailInput.value.trim() })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.message || 'No se pudo enviar el código.');
+      sessionStorage.setItem('cineplex_recovery_email', emailInput.value.trim());
+      requestForm.hidden = true;
+      verifyForm.hidden = false;
+      showMessage(result.message, false);
+      startCountdown();
+    }
+
+    function startCountdown() {
+      clearInterval(countdownTimer);
+      let remaining = 60;
+      resendButton.hidden = true;
+      countdownText.textContent = `Puedes solicitar otro código en ${remaining} s.`;
+      countdownTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(countdownTimer);
+          countdownText.textContent = '';
+          resendButton.hidden = false;
+        } else {
+          countdownText.textContent = `Puedes solicitar otro código en ${remaining} s.`;
+        }
+      }, 1000);
+    }
+
+    requestForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      document.getElementById('sendCodeButton').disabled = true;
+      try {
+        await sendRequest();
+      } catch (error) {
+        showMessage(error.message, true);
+      } finally {
+        document.getElementById('sendCodeButton').disabled = false;
+      }
+    });
+
+    resendButton.addEventListener('click', async () => {
+      resendButton.disabled = true;
+      try {
+        await sendRequest();
+      } catch (error) {
+        showMessage(error.message, true);
+      } finally {
+        resendButton.disabled = false;
+      }
+    });
+
+    verifyForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.getElementById('verifyCodeButton');
+      button.disabled = true;
+      try {
+        const response = await fetch('password_recovery.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'verify',
+            email: sessionStorage.getItem('cineplex_recovery_email') || emailInput.value.trim(),
+            code: document.getElementById('recoveryCode').value.trim()
+          })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) {
+          showMessage(result.message, true);
+          if (result.message === 'El código venció. Solicita uno nuevo.') {
+            resendButton.hidden = false;
+            clearInterval(countdownTimer);
+            countdownText.textContent = '';
+          }
+          return;
+        }
+        window.location.href = 'cambiar-contrasena.html';
+      } catch (error) {
+        showMessage('No se pudo verificar el código. Inténtalo de nuevo.', true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

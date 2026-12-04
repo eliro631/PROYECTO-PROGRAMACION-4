@@ -1,0 +1,582 @@
+/* ==========================================
+   CinePleX - COMPONENTES DE CONTENIDO
+   ========================================== */
+
+/* --- BANNER PROMOCIONAL SLIDER (SIEMPRE CINEMATOGRÁFICO) --- */
+.hero-banner-container {
+  max-width: 1280px;
+  margin: 2.5rem auto 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+}
+
+.hero-banner-card {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(126, 34, 206, 0.4);
+  background-color: #0d0814;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Diapositivas individuales con transición suave */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s ease;
+  z-index: 1;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* Transición suave de textos y contenido izquierdo */
+.hero-slide .banner-content-left {
+  position: relative;
+  z-index: 3;
+  padding-left: 4rem;
+  max-width: 540px;
+  transform: translateY(18px);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, opacity 0.6s ease-out 0.15s;
+}
+
+.hero-slide.active .banner-content-left {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.banner-subtitle {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #c084fc;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.banner-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  margin-bottom: 0.8rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+.banner-tagline {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #a78bfa;
+  margin-bottom: 1.2rem;
+}
+
+/* Fechas / Ubicación reubicado en el bloque informativo */
+.banner-dates {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e9d5ff;
+  background: rgba(13, 8, 20, 0.85);
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(126, 34, 206, 0.5);
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.btn-banner-buy {
+  background-color: var(--primary-purple);
+  color: #ffffff;
+  border: 1px solid #c084fc;
+  padding: 1rem 2.2rem;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 10px 25px rgba(126, 34, 206, 0.5);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-banner-buy:hover {
+  background-color: #9333ea;
+  transform: translateY(-2px);
+}
+
+/* Tarjeta de Entrada / Precio situada abajo a la derecha */
+.hero-slide .banner-price-card {
+  position: absolute;
+  right: 4rem;
+  bottom: 2.5rem;
+  z-index: 3;
+  background: linear-gradient(135deg, #7e22ce, #581c87);
+  color: #ffffff;
+  padding: 1rem 1.8rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  border: 1px solid #c084fc;
+  transform: translateY(16px);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, opacity 0.6s ease-out 0.15s;
+}
+
+.hero-slide.active .banner-price-card {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.banner-price-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.banner-price-value {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.banner-price-sub {
+  font-size: 0.65rem;
+  opacity: 0.85;
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}
+
+.dot {
+  width: 35px;
+  height: 4px;
+  background-color: var(--border-color);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.4s ease, width 0.4s ease;
+}
+
+.dot.active {
+  background-color: var(--primary-purple);
+  width: 50px;
+}
+
+/* ==========================================
+   SECCIONES DE PELÍCULAS (CARTELERA, PREVENTA & PRÓXIMAMENTE)
+   ========================================== */
+.movies-section {
+  max-width: 1280px;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+}
+
+.movies-section-header {
+  margin-bottom: 1.5rem;
+}
+
+.movies-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.movies-title-wrapper h2 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.section-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* Badge Morado Unificado para todas las secciones */
+.badge-purple {
+  background: linear-gradient(135deg, #7e22ce, #581c87);
+  color: #ffffff;
+  border: 1px solid rgba(192, 132, 252, 0.5);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: 0 4px 14px var(--shadow-color);
+}
+
+/* --- BARRA DE FILTROS EN MORADO --- */
+.movies-filters-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 2.2rem;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary-purple);
+}
+
+.filter-label-icon {
+  width: 16px;
+  height: 16px;
+  stroke: var(--primary-purple);
+}
+
+.movies-filters {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.filter-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: linear-gradient(135deg, #7e22ce, #6b21a8);
+  color: #ffffff;
+  border: 1px solid #c084fc;
+  padding: 0.6rem 1.4rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--shadow-color);
+  transition: all 0.25s ease;
+}
+
+.btn-filter-icon {
+  width: 16px;
+  height: 16px;
+  stroke: #ffffff;
+}
+
+.chevron-icon {
+  width: 14px;
+  height: 14px;
+  stroke: #e9d5ff;
+  transition: transform 0.25s ease;
+}
+
+.filter-dropdown-btn:hover {
+  background: linear-gradient(135deg, #9333ea, #7e22ce);
+  box-shadow: 0 6px 20px rgba(126, 34, 206, 0.45);
+  transform: translateY(-2px);
+}
+
+.filter-dropdown-btn:hover .chevron-icon {
+  transform: translateY(2px);
+  stroke: #ffffff;
+}
+
+/* Grilla de Pósters */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.movie-card-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.movie-card-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px var(--shadow-color);
+}
+
+.movie-poster-box {
+  height: 390px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.2rem;
+  overflow: hidden;
+}
+
+.movie-poster-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.05) 45%, rgba(13, 8, 20, 0.95) 100%);
+  z-index: 1;
+}
+
+.movie-top-badges {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.movie-age-rating {
+  background: var(--primary-purple);
+  color: #ffffff;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(192, 132, 252, 0.5);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.movie-age-rating.age-18 {
+  background: var(--accent-red);
+  border-color: rgba(252, 165, 165, 0.5);
+}
+
+.movie-duration {
+  background: rgba(13, 8, 20, 0.8);
+  color: #ffffff;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.movie-presale-badge {
+  background: linear-gradient(135deg, #7e22ce, #581c87);
+  color: #ffffff;
+  border: 1px solid rgba(192, 132, 252, 0.6);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 12px rgba(126, 34, 206, 0.45);
+}
+
+.movie-release-date {
+  background: linear-gradient(135deg, #7e22ce, #581c87);
+  color: #ffffff;
+  border: 1px solid rgba(192, 132, 252, 0.6);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.movie-card-overlay {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+}
+
+.movie-card-overlay h4 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.movie-card-overlay p {
+  font-size: 0.78rem;
+  color: #c084fc;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .hero-banner-container {
+    margin-top: 1rem;
+    padding: 0 1rem;
+  }
+
+  .hero-banner-card {
+    height: 480px;
+  }
+
+  .hero-slide .banner-content-left {
+    width: 100%;
+    max-width: none;
+    padding: 0 1.25rem;
+    box-sizing: border-box;
+  }
+
+  .banner-title {
+    font-size: clamp(2rem, 7vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+
+  .banner-dates {
+    max-width: 100%;
+    box-sizing: border-box;
+    line-height: 1.45;
+  }
+
+  .hero-slide .banner-price-card {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .movies-section {
+    margin: 2.5rem auto;
+    padding: 0 1rem;
+  }
+
+  .movies-section-header {
+    flex-wrap: wrap;
+    align-items: flex-start !important;
+    gap: 0.75rem;
+  }
+
+  .movies-title-wrapper {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .movies-title-wrapper h2 {
+    font-size: clamp(1.35rem, 5vw, 1.8rem);
+  }
+
+  .section-subtitle {
+    flex: 1 1 100%;
+    line-height: 1.5;
+  }
+
+  .movies-filters-bar {
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .movies-filters {
+    width: 100%;
+    min-width: 0;
+    gap: 0.5rem;
+  }
+
+  .filter-dropdown-btn {
+    flex: 1 1 140px;
+    min-width: 0;
+    justify-content: space-between;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .section-nav-arrows {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-banner-card {
+    height: 520px;
+  }
+
+  .hero-slide {
+    align-items: flex-start;
+  }
+
+  .hero-slide .banner-content-left {
+    padding: 1.5rem 1rem 0;
+  }
+
+  .banner-subtitle {
+    font-size: 0.75rem;
+  }
+
+  .banner-title {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
+  .banner-tagline {
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .banner-dates {
+    margin-bottom: 0.9rem;
+    font-size: 0.68rem;
+    padding: 0.4rem 0.65rem;
+  }
+
+  .btn-banner-buy {
+    padding: 0.75rem 1rem;
+    font-size: 0.78rem;
+  }
+
+  .hero-slide .banner-price-card {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .banner-price-value {
+    font-size: 1.8rem;
+  }
+
+  .banner-price-sub {
+    font-size: 0.65rem;
+  }
+
+  .badge-purple {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.65rem;
+  }
+}

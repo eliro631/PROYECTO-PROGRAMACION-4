@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePleX - Comprar Entradas</title>
+
+  <!-- Global & Navbar System del Proyecto -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css?v=20261202-responsive-2">
+
+  <!-- Google Material Symbols Outlined -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#6d28d9',
+              hover: '#5b21b6',
+              accent: '#8b5cf6',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0c0c11;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Stepper connectors */
+    .stepper-connector {
+      flex: 1;
+      height: 2px;
+      background-color: #23232c;
+      margin: 0 0.8rem;
+    }
+
+    .stepper-connector.completed {
+      background-color: #6d28d9;
+    }
+
+    /* Asientos de cine */
+    .seat-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background-color: #16161f;
+      border: 1px solid #282834;
+      color: #94a3b8;
+      user-select: none;
+    }
+
+    .seat-box:hover:not(.occupied) {
+      border-color: #8b5cf6;
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .seat-box.selected {
+      background-color: #6d28d9 !important;
+      border-color: #8b5cf6 !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 8px rgba(109, 40, 217, 0.4);
+      font-weight: 800;
+    }
+
+    .seat-box.occupied {
+      background-color: #191921 !important;
+      border-color: #22222d !important;
+      color: #475569 !important;
+      cursor: not-allowed !important;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between selection:bg-purple-700 selection:text-white">
+
+  <!-- ================= NAVBAR SUPERIOR OFICIAL ================= -->
+  <div id="app-navbar"></div>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <main class="max-w-[1280px] w-full mx-auto px-6 pt-8 pb-20 flex-grow">
+
+    <!-- STEPPER DE COMPRA SOBRIO -->
+    <div class="max-w-xl mx-auto flex items-center justify-between mb-8">
+      <!-- Paso 1: Entradas & Butacas (Activo) -->
+      <div class="flex items-center">
+        <div id="ind1"
+          class="w-9 h-9 rounded-full bg-[#6d28d9] text-white font-extrabold text-xs flex items-center justify-center border-2 border-[#8b5cf6]/60 shadow-md">
+          1
+        </div>
+      </div>
+      <div class="stepper-connector" id="conn1"></div>
+
+      <!-- Paso 2: Snacks -->
+      <div class="flex items-center">
+        <div id="ind2"
+          class="w-9 h-9 rounded-full bg-[#181820] text-zinc-400 font-extrabold text-xs flex items-center justify-center border border-[#2b2b36]">
+          2
+        </div>
+      </div>
+      <div class="stepper-connector" id="conn2"></div>
+
+      <!-- Paso 3: Pago -->
+      <div class="flex items-center">
+        <div id="ind3"
+          class="w-9 h-9 rounded-full bg-[#181820] text-zinc-400 font-extrabold text-xs flex items-center justify-center border border-[#2b2b36]">
+          3
+        </div>
+      </div>
+      <div class="stepper-connector" id="conn3"></div>
+
+      <!-- Paso 4: Confirmación -->
+      <div class="flex items-center">
+        <div id="ind4"
+          class="w-9 h-9 rounded-full bg-[#181820] text-zinc-400 font-extrabold text-xs flex items-center justify-center border border-[#2b2b36]">
+          4
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ================= BANNER COMPACTO DE LA PELÍCULA SELECCIONADA ================= -->
+    <div
+      class="bg-[#14141a] border border-[#242430] rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-5 shadow-lg">
+      <img id="peliculaPosterImg" src="https://image.tmdb.org/t/p/w500/8p6cxOT2044sQNvqH2fCv0u8HsV.jpg"
+        alt="Poster Película"
+        class="w-16 h-24 sm:w-20 sm:h-28 object-cover rounded-xl border border-[#2d2d3a] shadow flex-shrink-0">
+
+      <div class="flex-grow text-center sm:text-left space-y-1.5 w-full">
+        <div class="flex items-center justify-center sm:justify-start gap-2">
+          <span
+            class="px-2.5 py-0.5 rounded bg-[#201a2e] text-[#a78bfa] text-[10px] font-bold uppercase tracking-wider">PELÍCULA
+            SELECCIONADA</span>
+          <span id="peliculaRatingTxt"
+            class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px] font-bold">+16</span>
+        </div>
+
+        <h1 id="peliculaTituloTxt" class="text-xl sm:text-2xl font-black text-white tracking-tight">
+          Scary Movie
+        </h1>
+
+        <div id="peliculaMetaTxt"
+          class="text-xs text-zinc-400 flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
+          <!-- Renderizado dinámico -->
+        </div>
+
+        <!-- Selector de Horarios Disponibles (No forzado, limpio y moderno) -->
+        <div class="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+          <span class="text-xs text-zinc-400 font-semibold flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm text-purple-400">schedule</span> Horario de función:
+          </span>
+          <span id="fechaFuncionTxt" class="text-xs text-zinc-500"></span>
+          <div id="horariosSelectorContainer" class="flex flex-wrap gap-1.5">
+            <!-- Pills generadas dinámicamente -->
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row lg:flex-col gap-2 self-center sm:self-start flex-shrink-0">
+        <a id="btnVerTrailerDetalle" href="detalle.html?pelicula=dune-2"
+          class="text-xs font-bold text-purple-300 hover:text-white uppercase tracking-wider px-3.5 py-2 rounded-xl border border-purple-800/60 bg-purple-950/30 hover:bg-purple-900/40 transition whitespace-nowrap flex items-center justify-center shadow-sm">
+          Ver Tráiler
+        </a>
+        <a href="home.html#cartelera"
+          class="text-xs font-semibold text-zinc-400 hover:text-white uppercase tracking-wider px-3.5 py-2 rounded-xl border border-[#2d2d3a] hover:bg-[#1e1e28] transition whitespace-nowrap text-center">
+          Cambiar Película
+        </a>
+      </div>
+    </div>
+
+
+    <!-- ================= CONTENEDOR UNIFICADO: ENTRADAS & MAPA DE BUTACAS ================= -->
+    <div id="viewStep1" class="bg-[#14141a] border border-[#242430] rounded-2xl p-6 sm:p-8 shadow-xl">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- ================= COLUMNA IZQUIERDA: SELECCIÓN DE SALA Y TIPO DE ENTRADA ================= -->
+        <div class="lg:col-span-5 flex flex-col justify-between h-full space-y-6">
+          <div>
+            <!-- Encabezado -->
+            <div class="flex items-center space-x-2.5 mb-1.5">
+              <span class="w-1.5 h-5 bg-[#6d28d9] rounded-full inline-block"></span>
+              <h2 class="text-lg font-bold uppercase tracking-wider text-white">
+                SELECCIÓN DE SALA Y ENTRADA
+              </h2>
+            </div>
+            <p class="text-zinc-400 text-xs mb-4">
+              Selecciona uno de los 3 tipos de salas para desbloquear la distribución de asientos:
+            </p>
+
+            <!-- Lista de 3 Tipos de Sala -->
+            <div class="space-y-3">
+
+              <!-- Opción 1: Entrada Normal (2D) -->
+              <div id="cardSala-normal" onclick="seleccionarSala('normal')"
+                class="sala-card bg-[#0e0e13] border border-[#20202a] hover:border-[#6d28d9] rounded-xl p-4 cursor-pointer transition flex items-center justify-between group">
+                <div class="flex items-center space-x-3">
+                  <div id="iconSala-normal"
+                    class="w-10 h-10 rounded-xl bg-[#181822] text-zinc-400 group-hover:text-purple-300 flex items-center justify-center border border-[#282836] transition">
+                    <span class="material-symbols-outlined text-xl">theaters</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white font-bold text-sm flex items-center gap-1.5">
+                      <span>Entrada Normal (2D)</span>
+                      <span
+                        class="text-[9px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 font-semibold uppercase">Sala
+                        Estándar</span>
+                    </h4>
+                    <p class="text-zinc-400 text-xs mt-0.5">Pantalla panorámica tradicional 2D</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-white font-black text-base block">$7.00</span>
+                  <span class="text-[10px] text-zinc-400">USD c/u</span>
+                </div>
+              </div>
+
+              <!-- Opción 2: Entrada Sala VIP Reclinable -->
+              <div id="cardSala-vip" onclick="seleccionarSala('vip')"
+                class="sala-card bg-[#0e0e13] border border-[#20202a] hover:border-[#6d28d9] rounded-xl p-4 cursor-pointer transition flex items-center justify-between group">
+                <div class="flex items-center space-x-3">
+                  <div id="iconSala-vip"
+                    class="w-10 h-10 rounded-xl bg-[#181822] text-zinc-400 group-hover:text-purple-300 flex items-center justify-center border border-[#282836] transition">
+                    <span class="material-symbols-outlined text-xl">chair</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white font-bold text-sm flex items-center gap-1.5">
+                      <span>Entrada Sala VIP Reclinable</span>
+                      <span
+                        class="text-[9px] px-2 py-0.5 rounded bg-purple-950/70 text-purple-300 border border-purple-800/40 font-semibold uppercase">Sala
+                        VIP</span>
+                    </h4>
+                    <p class="text-zinc-400 text-xs mt-0.5">Butacas dobles de cuero y pasillos amplios</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-white font-black text-base block">$10.00</span>
+                  <span class="text-[10px] text-zinc-400">USD c/u</span>
+                </div>
+              </div>
+
+              <!-- Opción 3: Experiencia 4D E-Motion -->
+              <div id="cardSala-4d" onclick="seleccionarSala('4d')"
+                class="sala-card bg-[#0e0e13] border border-[#20202a] hover:border-[#6d28d9] rounded-xl p-4 cursor-pointer transition flex items-center justify-between group">
+                <div class="flex items-center space-x-3">
+                  <div id="iconSala-4d"
+                    class="w-10 h-10 rounded-xl bg-[#181822] text-zinc-400 group-hover:text-purple-300 flex items-center justify-center border border-[#282836] transition">
+                    <span class="material-symbols-outlined text-xl">motion_photos_on</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white font-bold text-sm flex items-center gap-1.5">
+                      <span>Experiencia 4D E-Motion</span>
+                      <span
+                        class="text-[9px] px-2 py-0.5 rounded bg-amber-950/70 text-amber-300 border border-amber-800/40 font-semibold uppercase">Sala
+                        4D</span>
+                    </h4>
+                    <p class="text-zinc-400 text-xs mt-0.5">Módulos móviles con efectos de viento y agua</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-white font-black text-base block">$12.50</span>
+                  <span class="text-[10px] text-zinc-400">USD c/u</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Resumen Rápido de la Selección Actual -->
+          <div id="resumenSeleccionBox" class="bg-[#0e0e13] border border-[#20202a] rounded-xl p-4 text-xs space-y-2">
+            <div class="flex justify-between text-zinc-400">
+              <span>Sala seleccionada:</span>
+              <strong id="resumenSalaTxt" class="text-white">Ninguna</strong>
+            </div>
+            <div class="flex justify-between text-zinc-400">
+              <span>Butacas elegidas:</span>
+              <strong id="resumenButacasTxt" class="text-purple-300 font-mono">0 seleccionadas</strong>
+            </div>
+            <div class="border-t border-[#20202a] pt-2 flex justify-between items-baseline">
+              <span class="font-bold text-white uppercase text-[11px]">Subtotal:</span>
+              <span id="resumenSubtotalTxt" class="text-base font-black text-white">$0.00 USD</span>
+            </div>
+          </div>
+
+          <!-- Botón Volver (Escritorio) -->
+          <div class="hidden lg:block pt-2">
+            <a href="home.html"
+              class="inline-flex items-center px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-zinc-300 bg-[#0e0e13] border border-[#252533] hover:border-zinc-500 transition">
+              &lsaquo; Volver a Cartelera
+            </a>
+          </div>
+        </div>
+
+
+        <!-- ================= COLUMNA DERECHA: MAPA DE BUTACAS DINÁMICO ================= -->
+        <div class="lg:col-span-7 flex flex-col justify-between h-full space-y-6">
+          <div>
+            <!-- Encabezado -->
+            <div class="flex items-center space-x-2.5 mb-1.5">
+              <span class="w-1.5 h-5 bg-[#6d28d9] rounded-full inline-block"></span>
+              <h2 class="text-lg font-bold uppercase tracking-wider text-white">
+                MAPA DE BUTACAS
+              </h2>
+            </div>
+            <p id="seatsStatusSubtext" class="text-zinc-400 text-xs mb-5">
+              Selecciona una sala para ver la distribución de butacas.
+            </p>
+
+            <!-- ESTADO 1: PLACEHOLDER (ANTES DE SELECCIONAR SALA) -->
+            <div id="seatsPlaceholder"
+              class="flex flex-col items-center justify-center py-20 px-6 text-center border-2 border-dashed border-[#242432] rounded-2xl bg-[#0f0f15]/60 space-y-3">
+              <div
+                class="w-14 h-14 rounded-2xl bg-[#181822] border border-[#2b2b38] flex items-center justify-center text-[#a78bfa]">
+                <span class="material-symbols-outlined text-3xl">event_seat</span>
+              </div>
+              <div>
+                <h3 class="text-white font-extrabold text-sm sm:text-base tracking-wide uppercase">
+                  SELECCIONE UNA DE LAS 3 TIPOS DE ENTRADAS
+                </h3>
+                <p class="text-zinc-400 text-xs max-w-sm mt-1 leading-relaxed">
+                  Haz clic en Entrada Normal (2D), Sala VIP o Experiencia 4D en el panel izquierdo para cargar la
+                  distribución correspondiente de butacas.
+                </p>
+              </div>
+            </div>
+
+            <!-- ESTADO 2: CONTENEDOR ACTIVO DE BUTACAS -->
+            <div id="seatsActiveContainer" class="hidden">
+
+              <!-- Pantalla CinePleX Curva -->
+              <div class="w-full flex flex-col items-center mb-6">
+                <div
+                  class="w-4/5 h-2.5 border-t-2 border-[#6d28d9] rounded-t-[100%] shadow-[0_-3px_10px_rgba(109,40,217,0.3)]">
+                </div>
+                <span id="screenLabelTxt"
+                  class="text-[10px] font-bold uppercase tracking-widest text-zinc-400 mt-1.5">PANTALLA CINEPLEX</span>
+              </div>
+
+              <!-- Grilla de Butacas Dinámica según Sala -->
+              <div class="flex justify-center overflow-x-auto pb-4">
+                <div id="seatsGrid" class="flex flex-col items-center gap-2.5 min-w-max">
+                  <!-- Renderizado con JS -->
+                </div>
+              </div>
+
+              <!-- Leyenda de Estados de Butaca -->
+              <div
+                class="flex items-center justify-center space-x-6 text-xs text-zinc-400 mt-3 pt-2 border-t border-[#20202a]">
+                <div class="flex items-center space-x-2">
+                  <span class="w-3.5 h-3.5 rounded bg-[#16161f] border border-[#282834] inline-block"></span>
+                  <span>Disponible</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="w-3.5 h-3.5 rounded bg-[#6d28d9] border border-[#8b5cf6] inline-block"></span>
+                  <span class="text-zinc-200 font-bold">Seleccionada</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="w-3.5 h-3.5 rounded bg-[#191921] border border-[#22222d] inline-block"></span>
+                  <span>Ocupada</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Continúa al pago con las entradas seleccionadas -->
+          <div class="flex items-center justify-between lg:justify-end pt-4">
+            <a href="home.html"
+              class="lg:hidden px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-zinc-300 bg-[#0e0e13] border border-[#252533] hover:border-zinc-500 transition">
+              &lsaquo; Volver
+            </a>
+            <button type="button" onclick="procesarEntradas()"
+              class="px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#6d28d9] hover:bg-[#5b21b6] shadow-lg shadow-black/40 transition duration-200 hover:scale-105 flex items-center gap-2">
+              <span>CONTINUAR AL PAGO &rarr;</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+  <!-- Script Oficial de Inyección de Layout y Carrito -->
+  <script src="../assets/js/layout.js?v=20261202-responsive"></script>
+
+  <!-- Lógica Interactiva de la Pantalla de Compra & Catálogo de Películas -->
+  <script>
+    // Catálogo de Películas Disponibles en CinePleX con Múltiples Horarios
+    const PELICULAS_CATALOGO = {
+      "scary-movie": {
+        titulo: "Scary Movie",
+        genero: "Comedia / Parodia • 2D / VIP",
+        duracion: "1h 28m",
+        clasificacion: "+16",
+        horarios: ["15:00", "17:30", "20:00", "22:30"],
+        poster: "https://image.tmdb.org/t/p/w500/8p6cxOT2044sQNvqH2fCv0u8HsV.jpg"
+      },
+      "papita-2": {
+        titulo: "Papita, Maní y Tostón 2",
+        genero: "Comedia / Romance • 2D / VIP",
+        duracion: "1h 55m",
+        clasificacion: "ATP",
+        horarios: ["14:30", "17:00", "19:30", "22:00"],
+        poster: "https://image.tmdb.org/t/p/w500/tiosoBL56xM80Nf3dKlu5gmTBYa.jpg"
+      },
+      "oppenheimer": {
+        titulo: "Oppenheimer",
+        genero: "Drama / Historia • IMAX / 2D",
+        duracion: "3h 00m",
+        clasificacion: "+16",
+        horarios: ["15:30", "18:45", "21:30"],
+        poster: "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg"
+      },
+      "proyecto-x": {
+        titulo: "Proyecto X",
+        genero: "Comedia / Fiesta • 2D / 4D",
+        duracion: "1h 28m",
+        clasificacion: "+18",
+        horarios: ["16:00", "18:30", "21:00", "23:15"],
+        poster: "https://image.tmdb.org/t/p/w500/lUPDGT3lyRrq8SvWuNWG2DP64bR.jpg"
+      },
+      "avengers-doomsday": {
+        titulo: "Avengers: Doomsday",
+        genero: "Acción / Sci-Fi • Preventa IMAX / 4D",
+        duracion: "2h 35m",
+        clasificacion: "+13",
+        horarios: ["16:00", "19:00", "22:00"],
+        poster: "https://image.tmdb.org/t/p/w500/bh2OuKvq19jBHsloUVCfPSZZw81.jpg"
+      },
+      "dune-3": {
+        titulo: "Dune: Parte 3",
+        genero: "Ciencia Ficción / Épico • Preventa VIP",
+        duracion: "2h 45m",
+        clasificacion: "+13",
+        horarios: ["15:00", "18:15", "21:30"],
+        poster: "https://image.tmdb.org/t/p/w500/mX92vaWjBsUX1AWnhUzrrtkgz6V.jpg"
+      },
+      "jumanji-4": {
+        titulo: "Jumanji 4",
+        genero: "Aventura / Comedia • Preventa 3D / 4D",
+        duracion: "2h 05m",
+        clasificacion: "ATP",
+        horarios: ["14:00", "16:45", "19:30"],
+        poster: "https://image.tmdb.org/t/p/w500/5QApZVV8FUFlVxQpIK3Ew6cqotq.jpg"
+      },
+      "noche-sin-paz-2": {
+        titulo: "Noche sin paz 2",
+        genero: "Acción / Comedia Negra • Preventa 2D",
+        duracion: "1h 52m",
+        clasificacion: "+18",
+        horarios: ["17:00", "19:45", "22:15"],
+        poster: "https://image.tmdb.org/t/p/w500/e8CpMgdyihz9Td7amQDqubPuzfN.jpg"
+      }
+    };
+
+    // Configuración de los 3 Tipos de Sala
+    const SALAS_CONFIG = {
+      normal: {
+        tipo: 'normal',
+        nombre: 'Sala 03 Estándar 2D',
+        etiqueta: 'Entrada Normal (2D)',
+        precio: 7.00
+      },
+      vip: {
+        tipo: 'vip',
+        nombre: 'Sala 01 VIP Reclinable',
+        etiqueta: 'Entrada Sala VIP Reclinable',
+        precio: 10.00
+      },
+      '4d': {
+        tipo: '4d',
+        nombre: 'Sala 02 4D E-Motion',
+        etiqueta: 'Experiencia 4D E-Motion',
+        precio: 12.50
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const peliculaId = urlParams.get('pelicula') || 'scary-movie';
+    let peliculaActual = PELICULAS_CATALOGO[peliculaId] || PELICULAS_CATALOGO['scary-movie'];
+    let funcionesPelicula = [];
+    let butacasOcupadas = [];
+    let funcionSeleccionadaId = null;
+
+    // Estado del Formulario: ¡Inicialmente nada preseleccionado!
+    let horarioActual = peliculaActual.horarios[0];
+    let salaSeleccionada = null; // No preseleccionada
+    let butacasSeleccionadas = []; // No preseleccionadas
+
+    function inicializarPeliculaSeleccionada() {
+      document.getElementById('peliculaPosterImg').src = peliculaActual.poster;
+      document.getElementById('peliculaRatingTxt').innerText = peliculaActual.clasificacion;
+      document.getElementById('peliculaTituloTxt').innerText = peliculaActual.titulo;
+      const btnTrailer = document.getElementById('btnVerTrailerDetalle');
+      if (btnTrailer) btnTrailer.href = `detalle.html?pelicula=${peliculaId}`;
+      actualizarMetaYHorarios();
+      document.title = `CinePleX - Comprar Entradas: ${peliculaActual.titulo}`;
+    }
+
+    function actualizarMetaYHorarios() {
+      const currentShow = funcionesPelicula.find((show) => Number(show.id) === Number(funcionSeleccionadaId));
+      const salaTxt = currentShow
+        ? currentShow.sala
+        : salaSeleccionada
+          ? SALAS_CONFIG[salaSeleccionada].nombre
+          : 'Selecciona una sala abajo';
+      const availableShows = funcionesPelicula.filter(
+        (show) => !salaSeleccionada || show.tipo === salaSeleccionada
+      );
+      document.getElementById('peliculaMetaTxt').innerHTML = `
+        <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-xs">theater_comedy</span> ${escapeHtml(peliculaActual.genero)}</span> &bull;
+        <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-xs">schedule</span> ${escapeHtml(peliculaActual.duracion)}</span> &bull;
+        <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-xs">meeting_room</span> ${escapeHtml(salaTxt)}</span> &bull;
+        <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-xs">access_time</span> Función: <strong class="text-white">${escapeHtml(horarioActual)}</strong></span>
+      `;
+      document.getElementById('fechaFuncionTxt').innerText = currentShow
+        ? new Date(`${currentShow.fecha}T00:00:00`).toLocaleDateString('es-VE')
+        : '';
+
+      // Renderizar pastillas de horarios
+      const container = document.getElementById('horariosSelectorContainer');
+      container.innerHTML = availableShows.map(show => {
+        const isActive = Number(show.id) === Number(funcionSeleccionadaId);
+        return `
+          <button type="button" onclick="seleccionarHorario('${show.id}')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${isActive
+            ? 'bg-[#6d28d9] text-white border border-[#8b5cf6] shadow-sm'
+            : 'bg-[#181822] text-zinc-400 hover:text-white border border-[#282836]'
+          }">
+            ${escapeHtml(show.sala)} · ${escapeHtml(show.hora)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function seleccionarHorario(showId) {
+      const show = funcionesPelicula.find((item) => Number(item.id) === Number(showId));
+      if (!show) return;
+      funcionSeleccionadaId = Number(show.id);
+      horarioActual = show.hora;
+      salaSeleccionada = show.tipo;
+      SALAS_CONFIG[show.tipo].nombre = show.sala;
+      SALAS_CONFIG[show.tipo].precio = Number(show.precio);
+      butacasSeleccionadas = [];
+      actualizarEstiloTarjetasSala(show.tipo);
+      document.getElementById('seatsPlaceholder').classList.add('hidden');
+      document.getElementById('seatsActiveContainer').classList.remove('hidden');
+      document.getElementById('seatsStatusSubtext').innerText =
+        `Haz clic en las butacas para seleccionarlas. Precio: $${Number(show.precio).toFixed(2)} USD c/u.`;
+      renderizarMapaSegunSala(show.tipo);
+      actualizarResumenSeleccion();
+      actualizarMetaYHorarios();
+    }
+
+    function actualizarEstiloTarjetasSala(tipoSeleccionado) {
+      ['normal', 'vip', '4d'].forEach((tipo) => {
+        const card = document.getElementById(`cardSala-${tipo}`);
+        const icon = document.getElementById(`iconSala-${tipo}`);
+        if (tipo === tipoSeleccionado) {
+          card.className = 'sala-card bg-[#1a1426] border-2 border-[#8b5cf6] rounded-xl p-4 cursor-pointer transition flex items-center justify-between shadow-lg shadow-purple-950/30';
+          icon.className = 'w-10 h-10 rounded-xl bg-[#6d28d9] text-white flex items-center justify-center border border-purple-400 transition';
+        } else {
+          card.className = 'sala-card bg-[#0e0e13] border border-[#20202a] hover:border-[#6d28d9] rounded-xl p-4 cursor-pointer transition flex items-center justify-between group';
+          icon.className = 'w-10 h-10 rounded-xl bg-[#181822] text-zinc-400 group-hover:text-purple-300 flex items-center justify-center border border-[#282836] transition';
+        }
+      });
+    }
+
+    function seleccionarSala(tipo) {
+      const config = SALAS_CONFIG[tipo];
+      const availableShows = funcionesPelicula.filter((show) => show.tipo === tipo);
+      if (!config || !availableShows.length) {
+        alert('No hay funciones disponibles para este tipo de sala.');
+        return;
+      }
+      const selectedShow = availableShows.find(
+        (show) => Number(show.id) === Number(funcionSeleccionadaId)
+      ) || availableShows[0];
+      if (!selectedShow.seats || !selectedShow.seats.length) {
+        alert('Esta sala no tiene butacas configuradas. Contacta al administrador.');
+        return;
+      }
+
+      salaSeleccionada = tipo;
+      butacasSeleccionadas = []; // Reiniciar butacas al cambiar de sala
+      funcionSeleccionadaId = Number(selectedShow.id);
+      horarioActual = selectedShow.hora;
+      config.nombre = selectedShow.sala;
+      config.precio = Number(selectedShow.precio);
+
+      actualizarEstiloTarjetasSala(tipo);
+
+      // 2. Alternar entre Placeholder y Mapa Activo
+      document.getElementById('seatsPlaceholder').classList.add('hidden');
+      document.getElementById('seatsActiveContainer').classList.remove('hidden');
+
+      if (!availableShows.some((show) => Number(show.id) === Number(funcionSeleccionadaId))) {
+        funcionSeleccionadaId = Number(availableShows[0].id);
+        horarioActual = availableShows[0].hora;
+      }
+      document.getElementById('seatsStatusSubtext').innerText = `Haz clic en las butacas para seleccionarlas. Precio: $${config.precio.toFixed(2)} USD c/u.`;
+
+      // 3. Renderizar las butacas registradas para la función y sala elegidas.
+      renderizarMapaSegunSala(tipo);
+      actualizarResumenSeleccion();
+      actualizarMetaYHorarios();
+    }
+
+    function renderizarMapaSegunSala(tipo) {
+      const container = document.getElementById('seatsGrid');
+      container.innerHTML = '';
+      const show = obtenerFuncionSeleccionada(tipo);
+      if (!show) return;
+      if (!Array.isArray(show.seats) || show.seats.length === 0) {
+        container.textContent = 'Esta función no tiene butacas configuradas.';
+        return;
+      }
+
+      SALAS_CONFIG[tipo].nombre = show.sala;
+      document.getElementById('screenLabelTxt').innerText = `PANTALLA CINEPLEX • ${show.sala.toUpperCase()}`;
+      const occupiedSeats = obtenerButacasOcupadas(tipo);
+      const rows = new Map();
+      show.seats.forEach((seat) => {
+        const match = seat.id.match(/^([A-Z]+)(\d+)$/);
+        if (!match) return;
+        if (!rows.has(match[1])) rows.set(match[1], []);
+        rows.get(match[1]).push({ ...seat, number: Number(match[2]) });
+      });
+
+      const columnCount = Math.max(...Array.from(rows.values(), (seats) => seats.length));
+      rows.forEach((seats, row) => {
+        const rowEl = document.createElement('div');
+        rowEl.className = `flex items-center justify-center my-1 ${tipo === 'vip' ? 'gap-4' : tipo === '4d' ? 'gap-6' : 'gap-2'}`;
+
+        const label = document.createElement('span');
+        label.className = `text-[10px] font-mono font-bold w-4 text-center ${tipo === 'vip' ? 'text-purple-400' : tipo === '4d' ? 'text-amber-400' : 'text-zinc-500'}`;
+        label.innerText = row;
+        rowEl.appendChild(label);
+
+        const gridRow = document.createElement('div');
+        gridRow.className = 'grid gap-2';
+        gridRow.style.gridTemplateColumns = `repeat(${columnCount}, 32px)`;
+        seats.sort((left, right) => left.number - right.number).forEach((seat) => {
+          const unavailable = seat.status !== 'disponible';
+          gridRow.appendChild(crearElementoButaca(
+            seat.id,
+            occupiedSeats.includes(seat.id) || unavailable,
+            unavailable ? seat.status : ''
+          ));
+        });
+
+        rowEl.appendChild(gridRow);
+        container.appendChild(rowEl);
+      });
+    }
+
+    function obtenerFuncionSeleccionada(tipo) {
+      return funcionesPelicula.find(
+        (show) => show.tipo === tipo && Number(show.id) === Number(funcionSeleccionadaId)
+      );
+    }
+
+    function obtenerButacasOcupadas(tipo) {
+      const show = obtenerFuncionSeleccionada(tipo);
+      if (!show) return [];
+      return butacasOcupadas
+        .filter((seat) => Number(seat.funcion_id) === Number(show.id))
+        .map((seat) => seat.asiento);
+    }
+
+    function crearElementoButaca(seatId, estaOcupada, estado = '') {
+      const seatEl = document.createElement('div');
+      seatEl.className = 'seat-box';
+      seatEl.innerText = seatId;
+
+      if (estaOcupada) {
+        seatEl.classList.add('occupied');
+        seatEl.title = estado === 'mantenimiento'
+          ? 'Butaca en mantenimiento'
+          : estado === 'deshabilitado'
+            ? 'Butaca deshabilitada'
+            : 'Butaca ocupada';
+      } else {
+        if (butacasSeleccionadas.includes(seatId)) {
+          seatEl.classList.add('selected');
+        }
+
+        seatEl.addEventListener('click', () => {
+          if (seatEl.classList.contains('selected')) {
+            seatEl.classList.remove('selected');
+            butacasSeleccionadas = butacasSeleccionadas.filter(s => s !== seatId);
+          } else {
+            seatEl.classList.add('selected');
+            butacasSeleccionadas.push(seatId);
+          }
+          actualizarResumenSeleccion();
+        });
+      }
+
+      return seatEl;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[character]));
+    }
+
+    function actualizarResumenSeleccion() {
+      if (!salaSeleccionada) {
+        document.getElementById('resumenSalaTxt').innerText = 'Ninguna';
+        document.getElementById('resumenButacasTxt').innerText = '0 seleccionadas';
+        document.getElementById('resumenSubtotalTxt').innerText = '$0.00 USD';
+        return;
+      }
+
+      const config = SALAS_CONFIG[salaSeleccionada];
+      const count = butacasSeleccionadas.length;
+      const subtotal = count * config.precio;
+
+      document.getElementById('resumenSalaTxt').innerText = `${config.nombre} ($${config.precio.toFixed(2)} c/u)`;
+      document.getElementById('resumenButacasTxt').innerText = count > 0 ? `${count} (${butacasSeleccionadas.join(', ')})` : '0 seleccionadas';
+      document.getElementById('resumenSubtotalTxt').innerText = `$${subtotal.toFixed(2)} USD`;
+    }
+
+    function procesarEntradas() {
+      if (!salaSeleccionada) {
+        alert('Por favor selecciona una de las 3 opciones de sala (Normal, VIP o 4D) antes de continuar.');
+        return;
+      }
+
+      if (butacasSeleccionadas.length === 0) {
+        alert('Por favor selecciona al menos una butaca en el mapa interactivo para continuar con tu compra.');
+        return;
+      }
+
+      const config = SALAS_CONFIG[salaSeleccionada];
+      const count = butacasSeleccionadas.length;
+      const subtotal = count * config.precio;
+      const butacasTxt = butacasSeleccionadas.join(', ');
+      const ticketId = 'ticket-' + Date.now();
+      const funcion = obtenerFuncionSeleccionada(salaSeleccionada);
+      if (!funcion) {
+        alert('La función seleccionada ya no está disponible.');
+        return;
+      }
+
+      // Objeto de grupo de tickets oficial para esta película
+      const nuevoTicketGrupo = {
+        id: ticketId,
+        showtimeId: Number(funcion.id),
+        peliculaId: peliculaId,
+        pelicula: peliculaActual.titulo,
+        poster: peliculaActual.poster,
+        horario: horarioActual,
+        salaTipo: salaSeleccionada,
+        salaNombre: config.nombre,
+        tipoEntrada: config.etiqueta,
+        precioUnitario: config.precio,
+        butacas: [...butacasSeleccionadas],
+        cantidad: count,
+        precioTotal: subtotal,
+        fecha: funcion.fecha
+      };
+
+      // Guardar en la colección de boletos de la orden
+      let ticketsExistentes = JSON.parse(localStorage.getItem('cineplex_tickets_carrito') || '[]');
+      ticketsExistentes.push(nuevoTicketGrupo);
+      localStorage.setItem('cineplex_tickets_carrito', JSON.stringify(ticketsExistentes));
+
+      // Agregar a CineCart para reflejar en el appbar
+      if (window.CineCart) {
+        CineCart.addItem({
+          id: ticketId,
+          showtimeId: Number(funcion.id),
+          nombre: `Entrada: ${peliculaActual.titulo} (${config.etiqueta}) - Butacas: ${butacasTxt}`,
+          precio: subtotal,
+          tipo: 'Entrada',
+          img: peliculaActual.poster,
+          cantidad: 1,
+          pelicula: peliculaActual.titulo,
+          salaNombre: config.nombre,
+          tipoEntrada: config.etiqueta,
+          horario: horarioActual,
+          fecha: funcion.fecha,
+          butacas: [...butacasSeleccionadas],
+          precioUnitario: config.precio
+        });
+      }
+
+      window.location.href = 'pagos.php';
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const response = await fetch('catalogo.php', { credentials: 'same-origin' });
+        const catalog = await response.json();
+        if (!response.ok || !catalog.ok) throw new Error(catalog.message || 'No se pudo cargar el catálogo.');
+        const movie = catalog.peliculas.find((item) => item.slug === peliculaId && item.estado === 'activa');
+        if (!movie) throw new Error('Esta película no está disponible para compra.');
+
+        peliculaActual = {
+          ...peliculaActual,
+          titulo: movie.nombre,
+          genero: movie.genero,
+          duracion: movie.duracion,
+          clasificacion: movie.clasificacion,
+          poster: movie.imagen_url || peliculaActual.poster
+        };
+        funcionesPelicula = catalog.funciones.filter((show) => show.pelicula_slug === peliculaId);
+        if (!funcionesPelicula.length) {
+          inicializarPeliculaSeleccionada();
+          throw new Error('Esta película no tiene funciones disponibles.');
+        }
+        butacasOcupadas = catalog.butacas_ocupadas;
+        SALAS_CONFIG.normal.precio = Number(movie.precio_normal);
+        SALAS_CONFIG.vip.precio = Number(movie.precio_vip);
+        SALAS_CONFIG['4d'].precio = Number(movie.precio_4d);
+        horarioActual = funcionesPelicula[0].hora;
+        funcionSeleccionadaId = Number(funcionesPelicula[0].id);
+        ['normal', 'vip', '4d'].forEach((type) => {
+          const show = funcionesPelicula.find((item) => item.tipo === type);
+          const card = document.getElementById(`cardSala-${type}`);
+          const price = card && card.querySelector('.text-right span');
+          if (price && show) price.textContent = `$${Number(show.precio).toFixed(2)}`;
+        });
+        inicializarPeliculaSeleccionada();
+        actualizarResumenSeleccion();
+      } catch (error) {
+        document.getElementById('peliculaTituloTxt').textContent =
+          error.message || 'No se pudo cargar la película.';
+        document.getElementById('horariosSelectorContainer').textContent = error.message;
+      }
+    });
+  </script>
+</body>
+
+</html>
